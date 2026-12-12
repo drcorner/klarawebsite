@@ -309,18 +309,56 @@ export async function trackDonation(data: DonationData): Promise<void> {
 }
 
 // ─── trackNewsletterSignup ────────────────────────────────────────────────────
+// HubSpot's marketing form handles marketing eligibility. A CRM update alone
+// only records interest. Submit to this form exclusively for Clarity signups.
+export async function submitClarityForm(email: string, request = fetch) {
+  const response = await request(
+    "https://api.hsforms.com/submissions/v3/integration/submit/244601193/41771542-b6de-4cad-9659-f091591b9f64",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({
+        fields: [{ objectTypeId: "0-1", name: "email", value: email }],
+        context: { pageName: "Klara Project | Subscribe to Clarity" },
+      }),
+    },
+  );
+  if (response.status !== 200) return false;
+  const result = await response.json();
+  return Boolean(result?.inlineMessage || result?.redirectUri);
+}
+
 export async function trackNewsletterSignup(
   email: string,
   upsert = upsertContact,
   getClient = getHubSpotClient,
+  submit = submitClarityForm,
 ): Promise<boolean> {
-  // Record interest only. Do not change lifecycle, lead status or email consent.
+  // Leave lifecycle, lead status and opt-outs untouched. Never submit a
+  // previously suppressed address to a marketing form to override preferences.
   const contactId = await upsert({ email });
   if (!contactId) return false;
+  const contacts = getClient().crm.contacts.basicApi;
+  const { properties } = await contacts.getById(contactId, [
+    "hs_email_optout", "hs_email_optout_1752326372", "hs_email_quarantined",
+    "hs_email_bad_address", "hs_email_hard_bounce_reason_enum", "engagement_source",
+    "hs_marketable_status",
+  ]);
+  if (properties.hs_email_optout === "true" ||
+      properties.hs_email_optout_1752326372 === "true" ||
+      properties.hs_email_quarantined === "true" ||
+      properties.hs_email_bad_address === "true" ||
+      properties.hs_email_hard_bounce_reason_enum) return false;
+
+  const tagged = properties.engagement_source?.split(";").includes("newsletter");
+  if (tagged && properties.hs_marketable_status === "true") return true;
+  if (!(await submit(email))) return false;
+  if (tagged) return true;
 
   // HubSpot's leading semicolon appends a checkbox value without replacing
   // existing selections, even if another workflow is updating the contact.
-  const saved = await getClient().crm.contacts.basicApi.update(contactId, {
+  const saved = await contacts.update(contactId, {
     properties: { engagement_source: ";newsletter" },
   });
   return saved?.id === contactId;
