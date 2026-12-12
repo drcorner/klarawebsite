@@ -324,9 +324,17 @@ export async function submitClarityForm(email: string, request = fetch) {
       }),
     },
   );
-  if (response.status !== 200) return false;
-  const result = await response.json();
-  return Boolean(result?.inlineMessage || result?.redirectUri);
+  // HubSpot documents 200 as acceptance. An inline message and redirect are
+  // optional display settings, not evidence of whether the signup was saved.
+  if (response.status !== 200) {
+    console.error("Clarity form returned HTTP", response.status);
+    return false;
+  }
+  const body = (await response.text()).trim();
+  if (!body) return true;
+  const result = JSON.parse(body);
+  return Boolean(result && typeof result === "object" && !Array.isArray(result) &&
+    !result.error && !result.errors && result.status !== "error");
 }
 
 export async function trackNewsletterSignup(
@@ -343,7 +351,7 @@ export async function trackNewsletterSignup(
   const { properties } = await contacts.getById(contactId, [
     "hs_email_optout", "hs_email_optout_1752326372", "hs_email_quarantined",
     "hs_email_bad_address", "hs_email_hard_bounce_reason_enum", "engagement_source",
-    "hs_marketable_status",
+    "hs_marketable_status", "recent_conversion_event_name",
   ]);
   if (properties.hs_email_optout === "true" ||
       properties.hs_email_optout_1752326372 === "true" ||
@@ -352,8 +360,13 @@ export async function trackNewsletterSignup(
       properties.hs_email_hard_bounce_reason_enum) return false;
 
   const tagged = properties.engagement_source?.split(";").includes("newsletter");
-  if (tagged && properties.hs_marketable_status === "true") return true;
-  if (!(await submit(email))) return false;
+  // If the form succeeded but the tag write failed, resume at that write on
+  // retry. Never use a different form's conversion as a Clarity signup.
+  const marketing = properties.hs_marketable_status === "true";
+  const clarityConversion = properties.recent_conversion_event_name ===
+    "Klara Project | Subscribe to Clarity: Clarity | Monthly newsletter signup";
+  if (tagged && marketing) return true;
+  if (!(marketing && clarityConversion) && !(await submit(email))) return false;
   if (tagged) return true;
 
   // HubSpot's leading semicolon appends a checkbox value without replacing

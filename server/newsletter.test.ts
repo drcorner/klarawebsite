@@ -59,6 +59,9 @@ test("append interest only, then send a receipt even if owner notification fails
 test("only an accepted HubSpot form response counts", async () => {
   for (const [status, body, expected] of [
     [200, { inlineMessage: "Thank you" }, true],
+    [200, {}, true],
+    [200, { inlineMessage: "", redirectUri: "" }, true],
+    [200, { status: "error" }, false],
     [200, { errors: [] }, false],
     [400, { message: "invalid" }, false],
     [429, {}, false],
@@ -72,6 +75,27 @@ test("only an accepted HubSpot form response counts", async () => {
     });
     assert.equal(ok, expected);
   }
+  assert.equal(await submitClarityForm(email, async () => new Response(null, { status: 200 })), true);
+});
+
+test("finish a partial signup without submitting a second HubSpot form", async () => {
+  let tagged = 0;
+  let forms = 0;
+  for (const conversion of [
+    "Klara Project | Subscribe to Clarity: Clarity | Monthly newsletter signup",
+    "Other form",
+  ]) {
+    const saved = await trackNewsletterSignup(email, async () => "42",
+      () => fakeClient(async (id: string, payload: unknown) => {
+        assert.deepEqual(payload, { properties: { engagement_source: ";newsletter" } });
+        tagged++;
+        return { id };
+      }, { hs_marketable_status: "true", recent_conversion_event_name: conversion }),
+      async () => { forms++; return true; });
+    assert.equal(saved, true);
+    assert.equal(forms, tagged - 1);
+  }
+  assert.equal(tagged, 2);
 });
 
 test("do not submit suppressed addresses to the marketing form", async () => {
