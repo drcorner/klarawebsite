@@ -12,7 +12,6 @@ import {
 } from "./sendgridClient";
 import { ensureFixedTermCancellation } from "./fixedTermDonations";
 import {
-  trackNewsletterSignup,
   // trackDonation,
   trackWhitePaperDownload,
   trackPageVisit,
@@ -21,6 +20,7 @@ import {
   trackExperienceSubmission,
   trackInquiry,
 } from "./hubspotClient";
+import { saveNewsletterRequest } from "./newsletter";
 import { db } from "./db";
 import { verificationCodes, donorSessions } from "@shared/schema";
 import { eq, and, gt } from "drizzle-orm";
@@ -923,50 +923,12 @@ export async function registerRoutes(
     "/api/newsletter/subscribe",
     moderateRateLimiter,
     async (req, res) => {
-      try {
-        const result = emailSchema.safeParse(req.body);
-        if (!result.success) {
-          return res.status(400).json({ error: "Valid email is required" });
-        }
-        const { email } = result.data;
-
-        // Track in HubSpot
-        try {
-          await trackNewsletterSignup(email);
-        } catch (hubspotError: any) {
-          console.error("HubSpot newsletter tracking error:", hubspotError);
-        }
-
-        try {
-          await sendOwnerNotificationEmail({
-            eventType: "newsletter",
-            contactEmail: email,
-            details: { Email: email },
-          });
-        } catch (e: any) {
-          console.error(
-            "Failed to send newsletter signup owner notification:",
-            e.message,
-          );
-        }
-        try {
-          await sendUserConfirmationEmail({
-            toEmail: email,
-            toName: "Friend",
-            eventType: "newsletter",
-          });
-        } catch (e: any) {
-          console.error("Failed to send newsletter confirmation:", e.message);
-        }
-        console.log(`Newsletter subscription: ${email}`);
-        res.json({
-          success: true,
-          message: "Successfully subscribed to newsletter",
-        });
-      } catch (error: any) {
-        console.error("Error subscribing to newsletter:", error);
-        res.status(500).json({ error: "Failed to subscribe to newsletter" });
+      const result = emailSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ error: "Valid email is required" });
       }
+      const response = await saveNewsletterRequest(result.data.email);
+      return res.status(response.status).json(response.body);
     },
   );
 

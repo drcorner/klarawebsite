@@ -1,8 +1,6 @@
-import { useState } from "react";
+import NewsletterSignup from "./NewsletterSignup";
 import { Link } from "wouter";
-import { Mail, ArrowRight, Loader2, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Mail } from "lucide-react";
 import Logo from "./Logo";
 
 const navLinks = [
@@ -20,41 +18,6 @@ const legalLinks = [
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSubscribed, setIsSubscribed] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubscribe = async () => {
-    if (!email || isLoading) return;
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("That doesn't look like an email address. Check it and try again.");
-      return;
-    }
-
-    setIsLoading(true);
-    setError(null);
-    try {
-      const response = await fetch("/api/newsletter/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      
-      if (response.ok) {
-        setIsSubscribed(true);
-        setEmail("");
-      } else {
-        setError("We couldn't add you to the list. Please try again in a moment.");
-      }
-    } catch {
-      setError("We couldn't reach the server. Check your connection and try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <footer className="bg-charcoal text-cream">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
@@ -85,46 +48,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold text-cream mb-4 text-sm uppercase tracking-wide">Stay Informed</h3>
-            <p className="text-cream/70 text-sm mb-4">
-              Get updates on resources and opportunities.
-            </p>
-            {isSubscribed ? (
-              <div className="flex items-center gap-2 text-gold text-sm" data-testid="text-footer-subscribed">
-                <Check className="h-4 w-4" />
-                Thanks for subscribing!
-              </div>
-            ) : (
-              <>
-                <div className="flex gap-2">
-                  <Input 
-                    type="email" 
-                    placeholder="Your email"
-                    value={email}
-                    onChange={(e) => { setEmail(e.target.value); if (error) setError(null); }}
-                    onKeyDown={(e) => e.key === 'Enter' && handleSubscribe()}
-                    aria-invalid={!!error}
-                    className="bg-cream/10 border-cream/20 text-cream placeholder:text-cream/50 rounded-full text-sm"
-                    data-testid="input-footer-email"
-                  />
-                  <Button 
-                    size="icon" 
-                    className="bg-primary text-cream shrink-0 rounded-full" 
-                    onClick={handleSubscribe}
-                    disabled={isLoading || !email}
-                    aria-label="Subscribe"
-                    data-testid="button-footer-subscribe"
-                  >
-                    {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-                  </Button>
-                </div>
-                {error && (
-                  <p role="alert" className="mt-2 text-gold text-sm" data-testid="text-footer-subscribe-error">
-                    {error}
-                  </p>
-                )}
-              </>
-            )}
+            <NewsletterSignup variant="footer" />
             <div className="mt-6">
               <h3 className="font-semibold text-cream mb-2 text-sm uppercase tracking-wide">Contact</h3>
               <a 

@@ -248,7 +248,7 @@ export async function sendOwnerNotificationEmail(
 
   const EVENT_LABELS: Record<string, string> = {
     donation: "💰 New Donation",
-    newsletter: "📧 Newsletter Signup",
+    newsletter: "Clarity newsletter request",
     whitepaper: "📄 White Paper Download",
     volunteer: "🙋 Volunteer Signup",
     experience: "💬 Experience Submission",
@@ -314,9 +314,9 @@ export async function sendUserConfirmationEmail(
     { subject: string; heading: string; body: string }
   > = {
     newsletter: {
-      subject: "You're subscribed — The Klara Project",
-      heading: "Welcome to our mailing list!",
-      body: "Thank you for subscribing. You'll receive updates on resources, research, and opportunities to engage with our work equipping churches for the AI age.",
+      subject: "We received your request for Clarity",
+      heading: "Thank you for your interest in Clarity",
+      body: "We saved your request for Clarity, our monthly newsletter with AI news for Christians. Your email preferences haven’t changed.",
     },
     volunteer: {
       subject: "We received your volunteer interest — The Klara Project",

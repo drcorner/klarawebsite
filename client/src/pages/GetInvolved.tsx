@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Link } from "wouter";
 import {
   HandHeart,
-  Mail,
   Users,
   Share2,
   Church,
@@ -565,16 +564,6 @@ export default function GetInvolved() {
               </div>
 
               <Card className="p-8 bg-card border-card-border">
-                <div className="flex items-center gap-4 mb-6">
-                  <Mail className="h-6 w-6 text-primary" />
-                  <h3 className="font-serif text-2xl font-semibold text-charcoal">
-                    Stay informed
-                  </h3>
-                </div>
-                <p className="text-charcoal-muted mb-6">
-                  Join our mailing list for updates on resources, research, and
-                  opportunities to engage.
-                </p>
                 <NewsletterSignup />
               </Card>
             </div>

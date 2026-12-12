@@ -309,26 +309,21 @@ export async function trackDonation(data: DonationData): Promise<void> {
 }
 
 // ─── trackNewsletterSignup ────────────────────────────────────────────────────
-export async function trackNewsletterSignup(email: string): Promise<void> {
-  if (!isHubSpotConfigured()) return;
+export async function trackNewsletterSignup(
+  email: string,
+  upsert = upsertContact,
+  getClient = getHubSpotClient,
+): Promise<boolean> {
+  // Record interest only. Do not change lifecycle, lead status or email consent.
+  const contactId = await upsert({ email });
+  if (!contactId) return false;
 
-  try {
-    const contactId = await upsertContact({
-      email,
-      lifecycleStage: "subscriber",
-    });
-    if (!contactId) return;
-
-    const client = getHubSpotClient();
-    await client.crm.contacts.basicApi.update(contactId, {
-      properties: { hs_lead_status: "Newsletter Subscriber" },
-    });
-    await appendEngagementSource(client, contactId, "newsletter");
-
-    console.log(`HubSpot: Newsletter subscriber tracked for ${email}`);
-  } catch (error: any) {
-    console.error("HubSpot trackNewsletterSignup error:", error);
-  }
+  // HubSpot's leading semicolon appends a checkbox value without replacing
+  // existing selections, even if another workflow is updating the contact.
+  const saved = await getClient().crm.contacts.basicApi.update(contactId, {
+    properties: { engagement_source: ";newsletter" },
+  });
+  return saved?.id === contactId;
 }
 
 // ─── trackWhitePaperDownload ──────────────────────────────────────────────────
