@@ -15,6 +15,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import churchImage from "@assets/generated_images/church_small_group_bible_study.png";
 import { useState } from "react";
+import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
 import EmailGateModal from "@/components/EmailGateModal";
 
 const approachItems = [
@@ -45,13 +46,15 @@ const approachItems = [
 ];
 
 export default function About() {
+  const getRecaptchaToken = useRecaptchaToken();
   const [showEmailGate, setShowEmailGate] = useState(false);
 
   const handleWhitepaperEmailSubmit = async (email: string) => {
+    const recaptchaToken = await getRecaptchaToken("whitepaper");
     const res = await fetch("/api/whitepaper/download", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, recaptchaToken }),
     });
 
     if (!res.ok) {

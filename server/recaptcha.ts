@@ -1,3 +1,5 @@
+import type { NextFunction, Request, Response } from "express";
+
 // Google reCAPTCHA v3 check. Returns "unavailable" when we could not get a
 // verdict, so callers can ask a real person to retry instead of blaming them.
 export type RecaptchaResult = "pass" | "fail" | "unavailable";
@@ -41,4 +43,35 @@ export async function verifyRecaptcha(
     console.error("Could not reach reCAPTCHA");
     return "unavailable";
   }
+}
+
+// Turn bots away before anything reaches HubSpot or sends mail. Returns the
+// refusal to send, or null when the submission may proceed.
+export async function screenSubmission(
+  body: { recaptchaToken?: unknown; contact_ref?: unknown },
+  action: string,
+  production = process.env.NODE_ENV === "production",
+  verify: typeof verifyRecaptcha = verifyRecaptcha,
+) {
+  const refused = {
+    status: 400,
+    body: { error: "We couldn't verify your submission. Please try again." },
+  };
+  // People never see the newsletter form's contact_ref field.
+  if (body?.contact_ref) {
+    console.warn("Submission blocked: trap field filled");
+    return refused;
+  }
+  if (!production) return null;
+  const result = await verify(body?.recaptchaToken, action);
+  if (result === "pass") return null;
+  return result === "fail" ? refused : { ...refused, status: 503 };
+}
+
+export function requireHuman(action: string) {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    const refusal = await screenSubmission(req.body, action);
+    if (refusal) return res.status(refusal.status).json(refusal.body);
+    next();
+  };
 }

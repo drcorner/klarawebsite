@@ -20,7 +20,8 @@ import {
   trackExperienceSubmission,
   trackInquiry,
 } from "./hubspotClient";
-import { saveNewsletterRequest, screenNewsletterRequest } from "./newsletter";
+import { saveNewsletterRequest } from "./newsletter";
+import { requireHuman } from "./recaptcha";
 import { db } from "./db";
 import { verificationCodes, donorSessions } from "@shared/schema";
 import { eq, and, gt } from "drizzle-orm";
@@ -918,13 +919,12 @@ export async function registerRoutes(
   app.post(
     "/api/newsletter/subscribe",
     moderateRateLimiter,
+    requireHuman("newsletter"),
     async (req, res) => {
       const result = emailSchema.safeParse(req.body);
       if (!result.success) {
         return res.status(400).json({ error: "Valid email is required" });
       }
-      const refusal = await screenNewsletterRequest(req.body);
-      if (refusal) return res.status(refusal.status).json(refusal.body);
       const response = await saveNewsletterRequest(result.data.email);
       return res.status(response.status).json(response.body);
     },
@@ -934,6 +934,7 @@ export async function registerRoutes(
   app.post(
     "/api/whitepaper/download",
     moderateRateLimiter,
+    requireHuman("whitepaper"),
     async (req, res) => {
       try {
         const result = emailSchema.safeParse(req.body);
@@ -1003,7 +1004,7 @@ export async function registerRoutes(
   });
 
   // Volunteer signup endpoint
-  app.post("/api/volunteers/submit", moderateRateLimiter, async (req, res) => {
+  app.post("/api/volunteers/submit", moderateRateLimiter, requireHuman("volunteer"), async (req, res) => {
     try {
       const result = volunteerSchema.safeParse(req.body);
       if (!result.success) {
@@ -1068,7 +1069,7 @@ export async function registerRoutes(
   });
 
   // Experience/feedback submission endpoint
-  app.post("/api/experience/submit", moderateRateLimiter, async (req, res) => {
+  app.post("/api/experience/submit", moderateRateLimiter, requireHuman("experience"), async (req, res) => {
     try {
       const result = experienceSchema.safeParse(req.body);
       if (!result.success) {
@@ -1135,7 +1136,7 @@ export async function registerRoutes(
   });
 
   // Church/workshop inquiry endpoint
-  app.post("/api/inquiry/submit", moderateRateLimiter, async (req, res) => {
+  app.post("/api/inquiry/submit", moderateRateLimiter, requireHuman("inquiry"), async (req, res) => {
     try {
       const inquirySchema = z.object({
         firstName: z.string().min(1, "First name is required"),

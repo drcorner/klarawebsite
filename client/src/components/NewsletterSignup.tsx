@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { ArrowRight, Check, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
 
 export default function NewsletterSignup({ variant = "inline" }: {
   variant?: "inline" | "footer";
 }) {
   const footer = variant === "footer";
-  const { executeRecaptcha } = useGoogleReCaptcha();
+  const getRecaptchaToken = useRecaptchaToken();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   // Hidden from people; the server refuses any signup that fills it in.
@@ -20,14 +20,7 @@ export default function NewsletterSignup({ variant = "inline" }: {
     if (saving || !email.trim()) return;
     setState("saving");
     try {
-      let recaptchaToken: string | undefined;
-      if (process.env.NODE_ENV === "production") {
-        if (!executeRecaptcha) {
-          setState("error");
-          return;
-        }
-        recaptchaToken = await executeRecaptcha("newsletter");
-      }
+      const recaptchaToken = await getRecaptchaToken("newsletter");
       const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

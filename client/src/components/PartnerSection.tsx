@@ -1,17 +1,20 @@
 import { useState } from "react";
+import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
 import { Link } from "wouter";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EmailGateModal from "@/components/EmailGateModal";
 
 export default function PartnerSection() {
+  const getRecaptchaToken = useRecaptchaToken();
   const [showEmailGate, setShowEmailGate] = useState(false);
 
   const handleWhitepaperEmailSubmit = async (email: string) => {
+    const recaptchaToken = await getRecaptchaToken("whitepaper");
     const res = await fetch("/api/whitepaper/download", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, recaptchaToken }),
     });
 
     if (!res.ok) {

@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyRecaptcha } from "./recaptcha";
-import { screenNewsletterRequest } from "./newsletter";
+import { screenSubmission, verifyRecaptcha } from "./recaptcha";
 
 const reply = (body: unknown, status = 200) =>
   (async () => Response.json(body, { status })) as typeof fetch;
@@ -31,14 +30,14 @@ test("a missing token fails without calling Google", async () => {
   assert.equal(await verifyRecaptcha("token", "newsletter", "secret", never), "unavailable");
 });
 
-test("newsletter screening blocks bots and lets people through", async () => {
+test("screening blocks bots and lets people through", async () => {
   const verify = (result: "pass" | "fail" | "unavailable") => async () => result;
-  assert.equal(await screenNewsletterRequest({ recaptchaToken: "t" }, true, verify("pass")), null);
-  assert.equal((await screenNewsletterRequest({}, true, verify("fail")))?.status, 400);
-  assert.equal((await screenNewsletterRequest({}, true, verify("unavailable")))?.status, 503);
+  assert.equal(await screenSubmission({ recaptchaToken: "t" }, "newsletter", true, verify("pass")), null);
+  assert.equal((await screenSubmission({}, "newsletter", true, verify("fail")))?.status, 400);
+  assert.equal((await screenSubmission({}, "newsletter", true, verify("unavailable")))?.status, 503);
   // The trap field applies everywhere, even with a passing score.
-  assert.equal((await screenNewsletterRequest({ contact_ref: "x" }, true, verify("pass")))?.status, 400);
-  assert.equal((await screenNewsletterRequest({ contact_ref: "x" }, false, verify("pass")))?.status, 400);
+  assert.equal((await screenSubmission({ contact_ref: "x" }, "newsletter", true, verify("pass")))?.status, 400);
+  assert.equal((await screenSubmission({ contact_ref: "x" }, "newsletter", false, verify("pass")))?.status, 400);
   // Local development has no reCAPTCHA token.
-  assert.equal(await screenNewsletterRequest({}, false, verify("fail")), null);
+  assert.equal(await screenSubmission({}, "newsletter", false, verify("fail")), null);
 });
