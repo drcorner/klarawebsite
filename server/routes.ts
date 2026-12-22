@@ -73,6 +73,7 @@ export async function registerRoutes(
   app.post(
     "/api/donor/send-code",
     eventFriendlyRateLimiter,
+    requireHuman("donor_login"),
     async (req, res) => {
       try {
         const result = emailSchema.safeParse(req.body);

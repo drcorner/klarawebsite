@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
 import { Link } from "wouter";
 import { Mail, Loader2, CreditCard, Calendar, ExternalLink, LogOut, DollarSign, Download, FileText, Pencil, XCircle, Heart, Users, ArrowDown, ArrowUp, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ interface DonationData {
 }
 
 export default function ManageDonation() {
+  const getRecaptchaToken = useRecaptchaToken();
   const [step, setStep] = useState<"email" | "code" | "dashboard">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -94,10 +96,11 @@ export default function ManageDonation() {
 
     setIsLoading(true);
     try {
+      const recaptchaToken = await getRecaptchaToken("donor_login");
       const response = await fetch("/api/donor/send-code", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, recaptchaToken }),
       });
 
       if (response.ok) {
