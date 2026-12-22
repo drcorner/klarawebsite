@@ -20,7 +20,7 @@ import {
   trackExperienceSubmission,
   trackInquiry,
 } from "./hubspotClient";
-import { saveNewsletterRequest } from "./newsletter";
+import { saveNewsletterRequest, screenNewsletterRequest } from "./newsletter";
 import { db } from "./db";
 import { verificationCodes, donorSessions } from "@shared/schema";
 import { eq, and, gt } from "drizzle-orm";
@@ -352,10 +352,6 @@ export async function registerRoutes(
         if (process.env.NODE_ENV === "production") {
           if (recaptchaToken && process.env.VITE_RECAPTCHA_SITE_KEY) {
             try {
-              console.log(
-                "🚀 ~ registerRoutes ~ process.env.RECAPTCHA_SECRET_KEY:",
-                process.env.RECAPTCHA_SECRET_KEY,
-              );
               const recaptchaResponse = await fetch(
                 `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`,
                 { method: "POST" },
@@ -927,6 +923,8 @@ export async function registerRoutes(
       if (!result.success) {
         return res.status(400).json({ error: "Valid email is required" });
       }
+      const refusal = await screenNewsletterRequest(req.body);
+      if (refusal) return res.status(refusal.status).json(refusal.body);
       const response = await saveNewsletterRequest(result.data.email);
       return res.status(response.status).json(response.body);
     },

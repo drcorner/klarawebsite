@@ -1,5 +1,28 @@
 import { trackNewsletterSignup } from "./hubspotClient";
 import { sendOwnerNotificationEmail, sendUserConfirmationEmail } from "./sendgridClient";
+import { verifyRecaptcha } from "./recaptcha";
+
+// Turn bots away before anything reaches HubSpot or sends mail. Returns the
+// refusal to send, or null when the request may proceed.
+export async function screenNewsletterRequest(
+  body: { recaptchaToken?: unknown; contact_ref?: unknown },
+  production = process.env.NODE_ENV === "production",
+  verify: typeof verifyRecaptcha = verifyRecaptcha,
+) {
+  const refused = {
+    status: 400,
+    body: { error: "We couldn't verify your signup. Please try again." },
+  };
+  // People never see the contact_ref field, so only a bot fills it in.
+  if (body.contact_ref) {
+    console.warn("Clarity signup blocked: trap field filled");
+    return refused;
+  }
+  if (!production) return null;
+  const result = await verify(body.recaptchaToken, "newsletter");
+  if (result === "pass") return null;
+  return result === "fail" ? refused : { ...refused, status: 503 };
+}
 
 export async function saveNewsletterRequest(
   email: string,

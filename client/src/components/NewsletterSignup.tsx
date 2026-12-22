@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { ArrowRight, Check, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,8 +8,11 @@ export default function NewsletterSignup({ variant = "inline" }: {
   variant?: "inline" | "footer";
 }) {
   const footer = variant === "footer";
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  // Hidden from people; the server refuses any signup that fills it in.
+  const [trap, setTrap] = useState("");
   const saving = state === "saving";
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -16,10 +20,18 @@ export default function NewsletterSignup({ variant = "inline" }: {
     if (saving || !email.trim()) return;
     setState("saving");
     try {
+      let recaptchaToken: string | undefined;
+      if (process.env.NODE_ENV === "production") {
+        if (!executeRecaptcha) {
+          setState("error");
+          return;
+        }
+        recaptchaToken = await executeRecaptcha("newsletter");
+      }
       const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: email.trim(), contact_ref: trap, recaptchaToken }),
       });
       if (!response.ok || (await response.json())?.success !== true) {
         setState("error");
@@ -51,6 +63,9 @@ export default function NewsletterSignup({ variant = "inline" }: {
         </div>
       ) : (
         <form aria-label="Subscribe to Clarity" onSubmit={handleSubmit}>
+          <input type="text" name="contact_ref" tabIndex={-1} autoComplete="off"
+            aria-hidden="true" className="hidden"
+            value={trap} onChange={(event) => setTrap(event.target.value)} />
           <div className="flex gap-2">
             <Input
               type="email" name="email" autoComplete="email" required
