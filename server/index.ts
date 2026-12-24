@@ -6,6 +6,7 @@ import { WebhookHandlers } from "./webhookHandlers";
 import { initializeDatabase } from "./db";
 import { stripeTestKeyNames } from "./donorCustomers";
 import { redirectWwwToApex } from "./canonicalHost";
+import { requestLogLine } from "./requestLog";
 
 const app = express();
 const httpServer = createServer(app);
@@ -149,12 +150,7 @@ function validateEnvironment() {
     res.on("finish", () => {
       const duration = Date.now() - start;
       if (path.startsWith("/api")) {
-        let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-        if (capturedJsonResponse) {
-          logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
-        }
-
-        log(logLine);
+        log(requestLogLine(req.method, path, res.statusCode, duration, capturedJsonResponse));
       }
     });
 

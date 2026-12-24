@@ -1,5 +1,5 @@
 // SendGrid integration for sending transactional emails
-import sgMail from "@sendgrid/mail";
+import sgMail, { type MailDataRequired } from "@sendgrid/mail";
 
 // Environment variable validation
 function getRequiredEnv(name: string): string {
@@ -23,11 +23,20 @@ function initializeSendGrid() {
   }
 }
 
+// SendGrid's tracking swaps links for long http:// addresses and adds a hidden
+// image. Both make receipts and login codes look like spam, so turn them off.
+const trackingSettings = {
+  clickTracking: { enable: false, enableText: false },
+  openTracking: { enable: false },
+};
+
 // Get SendGrid client - safe to cache since env vars don't change at runtime
 export function getSendGridClient() {
   initializeSendGrid();
   return {
-    client: sgMail,
+    client: {
+      send: (msg: MailDataRequired) => sgMail.send({ ...msg, trackingSettings }),
+    },
     fromEmail: fromEmail,
   };
 }

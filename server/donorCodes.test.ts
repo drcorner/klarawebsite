@@ -23,10 +23,10 @@ pg.Pool.prototype.query = async function (query: any, params: any[]) {
   });
 } as any;
 
-const mailed: { to: string; code: string }[] = [];
+const mailed: { to: string; code: string; tracking: any }[] = [];
 let mailError: Error | undefined;
 sgMail.send = (async (msg: any) => {
-  mailed.push({ to: msg.to, code: /code is: (\d{6})/.exec(msg.text)![1] });
+  mailed.push({ to: msg.to, code: /code is: (\d{6})/.exec(msg.text)![1], tracking: msg.trackingSettings });
   if (mailError) throw Object.assign(mailError, { config: { data: JSON.stringify(msg) } });
 }) as any;
 
@@ -86,6 +86,12 @@ test("codes can be requested repeatedly for different emails", async () => {
     // The newest mailed code is the one that works.
     assert.equal(mailed.filter((mail) => mail.to === row.email).at(-1)!.code, row.code);
   }
+});
+
+test("mail goes out without SendGrid's link and open tracking", () => {
+  const { tracking } = mailed.at(-1)!;
+  assert.equal(tracking.clickTracking.enable, false);
+  assert.equal(tracking.openTracking.enable, false);
 });
 
 test("no code reaches the logs, even when a step fails", async () => {

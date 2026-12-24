@@ -60,7 +60,8 @@ export default function DonateThankYou() {
 
           <Card className="p-6 bg-cream-dark border-card-border mb-8">
             <p className="text-charcoal-muted text-sm">
-              We've sent a confirmation email to your address. If you have
+              We've sent a receipt to your email address. If you don't see it
+              within a few minutes, please check your spam folder. If you have
               any questions about your donation, please contact us at{" "}
               <a
                 href="mailto:info@klaraproject.org"
