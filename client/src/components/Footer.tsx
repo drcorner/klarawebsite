@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Next Generation", href: "/next-generation" },
+  { label: "Clarity", href: "/clarity" },
   { label: "Get Involved", href: "/get-involved" },
   { label: "Donate", href: "/donate" },
   { label: "Manage Donation", href: "/manage-donation" },

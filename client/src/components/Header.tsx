@@ -7,12 +7,15 @@ import Logo from "./Logo";
 const navItems = [
   { label: "About", href: "/about" },
   { label: "Next Generation", href: "/next-generation" },
+  { label: "Clarity", href: "/clarity" },
   { label: "Get Involved", href: "/get-involved" },
 ];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
+  // A section stays marked while the reader is on one of its sub-pages.
+  const isCurrent = (href: string) => location === href || location.startsWith(`${href}/`);
 
   return (
     <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur-lg border-b border-charcoal/5">
@@ -26,13 +29,13 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           <Logo />
           
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <Button
-                  variant={location === item.href ? "secondary" : "ghost"}
+                  variant={isCurrent(item.href) ? "secondary" : "ghost"}
                   className={`rounded-full text-[15px] ${
-                    location === item.href ? "bg-primary text-cream" : ""
+                    isCurrent(item.href) ? "bg-primary text-cream" : ""
                   }`}
                   data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
@@ -63,7 +66,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             data-testid="button-menu-toggle"
           >
@@ -75,10 +78,10 @@ export default function Header() {
       {isMenuOpen && (
         <>
           <div 
-            className="md:hidden fixed inset-0 top-16 bg-charcoal/50 z-40"
+            className="lg:hidden fixed inset-0 top-16 bg-charcoal/50 z-40"
             onClick={() => setIsMenuOpen(false)}
           />
-          <div className="md:hidden fixed left-0 right-0 top-16 bg-cream z-50 border-b border-charcoal/10 shadow-lg">
+          <div className="lg:hidden fixed left-0 right-0 top-16 bg-cream z-50 border-b border-charcoal/10 shadow-lg">
             <nav className="flex flex-col p-4 gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
               <Link href="/">
                 <Button
@@ -95,9 +98,9 @@ export default function Header() {
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href}>
                   <Button
-                    variant={location === item.href ? "secondary" : "ghost"}
+                    variant={isCurrent(item.href) ? "secondary" : "ghost"}
                     className={`w-full justify-start text-lg rounded-xl ${
-                      location === item.href ? "bg-primary text-cream" : ""
+                      isCurrent(item.href) ? "bg-primary text-cream" : ""
                     }`}
                     onClick={() => setIsMenuOpen(false)}
                     data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}

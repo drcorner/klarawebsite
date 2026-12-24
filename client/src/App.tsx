@@ -14,6 +14,8 @@ import ManageDonation from "@/pages/ManageDonation";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import NextGeneration from "@/pages/NextGeneration";
+import Clarity from "@/pages/Clarity";
+import ClarityIssue from "@/pages/ClarityIssue";
 import NotFound from "@/pages/not-found";
 import CookieConsent, {
   trackPageVisit,
@@ -50,6 +52,8 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/next-generation" component={NextGeneration} />
+      <Route path="/clarity" component={Clarity} />
+      <Route path="/clarity/:slug" component={ClarityIssue} />
       <Route component={NotFound} />
     </Switch>
   );
