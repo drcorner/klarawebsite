@@ -5,9 +5,13 @@ import { createServer } from "http";
 import { WebhookHandlers } from "./webhookHandlers";
 import { initializeDatabase } from "./db";
 import { stripeTestKeyNames } from "./donorCustomers";
+import { redirectWwwToApex } from "./canonicalHost";
 
 const app = express();
 const httpServer = createServer(app);
+
+// First, so every request to the www address is redirected before any route runs.
+app.use(redirectWwwToApex);
 
 declare module "http" {
   interface IncomingMessage {
