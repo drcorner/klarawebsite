@@ -1,6 +1,7 @@
 //client/src/pages/GetInvolved.tsx
 
 import { useState } from "react";
+import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
 import { Link } from "wouter";
 import {
   HandHeart,
@@ -57,6 +58,7 @@ export default function GetInvolved() {
   const [experienceSubmitted, setExperienceSubmitted] = useState(false);
   const [experienceSubmitting, setExperienceSubmitting] = useState(false);
   const [experienceError, setExperienceError] = useState<string | null>(null);
+  const getRecaptchaToken = useRecaptchaToken();
   const [inquiryForm, setInquiryForm] = useState({
     firstName: "",
     lastName: "",
@@ -74,10 +76,11 @@ export default function GetInvolved() {
     setVolunteerError(null);
 
     try {
+      const recaptchaToken = await getRecaptchaToken("volunteer");
       const response = await fetch("/api/volunteers/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(volunteerForm),
+        body: JSON.stringify({ ...volunteerForm, recaptchaToken }),
       });
 
       const data = await response.json();
@@ -101,10 +104,11 @@ export default function GetInvolved() {
     setInquirySubmitting(true);
     setInquiryError(null);
     try {
+      const recaptchaToken = await getRecaptchaToken("inquiry");
       const res = await fetch("/api/inquiry/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(inquiryForm),
+        body: JSON.stringify({ ...inquiryForm, recaptchaToken }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to submit");
@@ -128,10 +132,11 @@ export default function GetInvolved() {
     setExperienceError(null);
 
     try {
+      const recaptchaToken = await getRecaptchaToken("experience");
       const response = await fetch("/api/experience/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(experienceForm),
+        body: JSON.stringify({ ...experienceForm, recaptchaToken }),
       });
 
       const data = await response.json();
