@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import { randomInt } from "crypto";
 import {
   getUncachableStripeClient,
   getStripePublishableKey,
@@ -34,7 +35,7 @@ import {
 // import { c } from "node_modules/vite/dist/node/types.d-aGj9QkWt";
 // import { sendOwnerNotificationEmail } from "./sendgridClient";
 function generateCode(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return randomInt(100000, 1000000).toString();
 }
 
 const emailSchema = z.object({
@@ -96,12 +97,14 @@ export async function registerRoutes(
           await sendVerificationEmail(email, code);
           console.log(`Verification email sent to ${email}`);
         } catch (emailError: any) {
-          console.error("Failed to send verification email:", emailError);
+          // Log the message only: a network error object carries the whole email, code included.
+          console.error("Failed to send verification email:", emailError?.message);
         }
 
         res.json({ success: true, message: "Verification code sent" });
       } catch (error: any) {
-        console.error("Error sending verification code:", error);
+        // Log the message only: a database error's detail can quote the row, code included.
+        console.error("Error sending verification code:", error?.message);
         res.status(500).json({ error: "Failed to send verification code" });
       }
     },
@@ -119,23 +122,6 @@ export async function registerRoutes(
             .json({ error: "Valid email and 6-digit code are required" });
         }
         const { email, code } = result.data;
-
-        console.log(`Verifying code for ${email}: ${code}`);
-
-        const allCodes = await db
-          .select()
-          .from(verificationCodes)
-          .where(eq(verificationCodes.email, email));
-
-        console.log(
-          `Found ${allCodes.length} codes for email:`,
-          allCodes.map((c) => ({
-            code: c.code,
-            expiresAt: c.expiresAt,
-            now: new Date(),
-            isExpired: c.expiresAt <= new Date(),
-          })),
-        );
 
         const [verification] = await db
           .select()
