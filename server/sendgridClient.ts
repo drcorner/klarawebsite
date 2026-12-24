@@ -320,12 +320,13 @@ export async function sendUserConfirmationEmail(
 
   const CONTENT: Record<
     string,
-    { subject: string; heading: string; body: string }
+    { subject: string; heading: string; body: string; closing?: string }
   > = {
     newsletter: {
-      subject: "We received your request for Clarity",
-      heading: "Thank you for your interest in Clarity",
-      body: "We saved your request for Clarity, our monthly newsletter with AI news for Christians. Your email preferences haven’t changed.",
+      subject: "You're signed up for Clarity",
+      heading: "You're signed up for Clarity",
+      body: "Thank you for signing up for Clarity, our monthly newsletter with AI news for Christians. We'll send the next issue to this address.",
+      closing: `If you didn't sign up, or you change your mind, email us at <a href="mailto:info@klaraproject.org" style="color:#243A5E">info@klaraproject.org</a>.`,
     },
     volunteer: {
       subject: "We received your volunteer interest — The Klara Project",
@@ -365,6 +366,7 @@ export async function sendUserConfirmationEmail(
   };
 
   const content = CONTENT[details.eventType];
+  const paragraphs = [content.body, ...(content.closing ? [content.closing] : [])];
 
   const msg = {
     to: details.toEmail,
@@ -382,9 +384,9 @@ export async function sendUserConfirmationEmail(
           <p style="color:#2D2A27;font-size:16px;line-height:1.6;margin-bottom:20px">
             Dear ${details.toName},
           </p>
-          <p style="color:#2D2A27;font-size:16px;line-height:1.6;margin-bottom:24px">
-            ${content.body}
-          </p>
+          ${paragraphs
+            .map((text) => `<p style="color:#2D2A27;font-size:16px;line-height:1.6;margin-bottom:24px">${text}</p>`)
+            .join("\n          ")}
           <div style="border-top:1px solid #ddd;padding-top:20px;margin-top:20px">
             <p style="color:#2D2A27;font-size:15px">
               With gratitude,<br>
@@ -396,7 +398,7 @@ export async function sendUserConfirmationEmail(
           The Klara Project — Christian Clarity for the AI Age
         </p>
       </div>`,
-    text: `Dear ${details.toName},\n\n${content.body.replace(/<[^>]+>/g, "")}\n\nWith gratitude,\nThe Klara Project Team`,
+    text: `Dear ${details.toName},\n\n${paragraphs.join("\n\n").replace(/<[^>]+>/g, "")}\n\nWith gratitude,\nThe Klara Project Team`,
   };
 
   await client.send(msg);
