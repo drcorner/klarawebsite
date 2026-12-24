@@ -4,6 +4,7 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 import { WebhookHandlers } from "./webhookHandlers";
 import { initializeDatabase } from "./db";
+import { stripeTestKeyNames } from "./donorCustomers";
 
 const app = express();
 const httpServer = createServer(app);
@@ -40,6 +41,13 @@ function validateEnvironment() {
     );
     console.error("Please check your .env file or environment configuration.");
     process.exit(1);
+  }
+
+  const testKeys = stripeTestKeyNames();
+  if (process.env.NODE_ENV === "production" && testKeys.length > 0) {
+    console.error(
+      `STRIPE TEST KEYS IN PRODUCTION: ${testKeys.join(", ")}. The site cannot take real donations.`,
+    );
   }
 
   // Warn about optional but recommended variables

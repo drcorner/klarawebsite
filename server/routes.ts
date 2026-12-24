@@ -23,6 +23,12 @@ import {
 } from "./hubspotClient";
 import { saveNewsletterRequest } from "./newsletter";
 import { requireHuman } from "./recaptcha";
+import {
+  customerIdOf,
+  findDonorCustomerIds,
+  listDonorCharges,
+  listDonorSubscriptions,
+} from "./donorCustomers";
 import { db } from "./db";
 import { verificationCodes, donorSessions } from "@shared/schema";
 import { eq, and, gt } from "drizzle-orm";
@@ -39,11 +45,11 @@ function generateCode(): string {
 }
 
 const emailSchema = z.object({
-  email: z.string().email("Invalid email address"),
+  email: z.string().trim().toLowerCase().email("Invalid email address"),
 });
 
 const verifyCodeSchema = z.object({
-  email: z.string().email("Invalid email address"),
+  email: z.string().trim().toLowerCase().email("Invalid email address"),
   code: z.string().length(6, "Code must be 6 digits"),
 });
 
@@ -99,6 +105,9 @@ export async function registerRoutes(
         } catch (emailError: any) {
           // Log the message only: a network error object carries the whole email, code included.
           console.error("Failed to send verification email:", emailError?.message);
+          return res.status(502).json({
+            error: "We couldn't send your code. Please try again in a few minutes.",
+          });
         }
 
         res.json({ success: true, message: "Verification code sent" });
@@ -144,8 +153,7 @@ export async function registerRoutes(
           .where(eq(verificationCodes.email, email));
 
         const stripe = await getUncachableStripeClient();
-        const customers = await stripe.customers.list({ email, limit: 1 });
-        const stripeCustomerId = customers.data[0]?.id || null;
+        const [stripeCustomerId = null] = await findDonorCustomerIds(stripe, email);
 
         const sessionExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
         const [session] = await db
@@ -211,7 +219,10 @@ export async function registerRoutes(
         return res.status(401).json({ error: "Invalid or expired session" });
       }
 
-      if (!session.stripeCustomerId) {
+      const stripe = await getUncachableStripeClient();
+      const customers = await findDonorCustomerIds(stripe, session.email);
+
+      if (customers.length === 0) {
         return res.json({
           subscriptions: [],
           charges: [],
@@ -219,29 +230,21 @@ export async function registerRoutes(
         });
       }
 
-      const stripe = await getUncachableStripeClient();
-
-      const subscriptions = await stripe.subscriptions.list({
-        customer: session.stripeCustomerId,
-        status: "all",
-      });
-
-      const charges = await stripe.charges.list({
-        customer: session.stripeCustomerId,
-        limit: 20,
-      });
+      const subscriptions = await listDonorSubscriptions(stripe, customers);
+      const charges = await listDonorCharges(stripe, customers);
 
       res.json({
         hasStripeAccount: true,
-        subscriptions: subscriptions.data.map((sub: any) => ({
+        subscriptions: subscriptions.map((sub: any) => ({
           id: sub.id,
           status: sub.status,
           amount: sub.items.data[0]?.price?.unit_amount || 0,
           interval: sub.items.data[0]?.price?.recurring?.interval,
-          currentPeriodEnd: sub.current_period_end,
+          currentPeriodEnd:
+            sub.items.data[0]?.current_period_end ?? sub.current_period_end,
           cancelAtPeriodEnd: sub.cancel_at_period_end,
         })),
-        charges: charges.data.map((charge) => ({
+        charges: charges.map((charge) => ({
           id: charge.id,
           amount: charge.amount,
           status: charge.status,
@@ -269,15 +272,21 @@ export async function registerRoutes(
           ),
         );
 
-      if (!session || !session.stripeCustomerId) {
-        return res
-          .status(401)
-          .json({ error: "Invalid session or no Stripe account" });
+      if (!session) {
+        return res.status(401).json({ error: "Invalid session" });
       }
 
       const stripe = await getUncachableStripeClient();
+      const customers = await findDonorCustomerIds(stripe, session.email);
+      if (customers.length === 0) {
+        return res.status(404).json({ error: "No donations found for this email" });
+      }
+      // The portal covers one customer: prefer the one with a gift still running.
+      const running = (await listDonorSubscriptions(stripe, customers)).find(
+        (sub) => ["active", "past_due", "unpaid", "trialing"].includes(sub.status),
+      );
       const portalSession = await stripe.billingPortal.sessions.create({
-        customer: session.stripeCustomerId,
+        customer: customerIdOf(running?.customer ?? null) ?? customers[0],
         return_url: `${req.protocol}://${req.get("host")}/manage-donation`,
       });
 
@@ -306,7 +315,7 @@ export async function registerRoutes(
         const {
           amount,
           frequency,
-          email,
+          email: enteredEmail,
           firstName,
           lastName,
           phone,
@@ -316,6 +325,8 @@ export async function registerRoutes(
           communicationConsent,
           recaptchaToken,
         } = req.body;
+        // One spelling per donor, so later gifts and donor login find the same customer.
+        const email = String(enteredEmail ?? "").trim().toLowerCase();
         // Combine first and last name for Stripe
         const name = `${firstName} ${lastName}`.trim();
 
@@ -534,14 +545,16 @@ export async function registerRoutes(
           ),
         );
 
-      if (!session || !session.stripeCustomerId) {
+      if (!session) {
         return res.status(401).json({ error: "Invalid session" });
       }
 
       const stripe = await getUncachableStripeClient();
       const charge = await stripe.charges.retrieve(chargeId);
 
-      if (charge.customer !== session.stripeCustomerId) {
+      const owner = customerIdOf(charge.customer);
+      const customers = await findDonorCustomerIds(stripe, session.email);
+      if (!owner || !customers.includes(owner)) {
         return res.status(403).json({ error: "Unauthorized" });
       }
 
@@ -581,7 +594,7 @@ export async function registerRoutes(
           ),
         );
 
-      if (!session || !session.stripeCustomerId) {
+      if (!session) {
         return res.status(401).json({ error: "Invalid session" });
       }
 
@@ -591,13 +604,12 @@ export async function registerRoutes(
       const startOfYear = new Date(currentYear, 0, 1);
       const startTimestamp = Math.floor(startOfYear.getTime() / 1000);
 
-      const charges = await stripe.charges.list({
-        customer: session.stripeCustomerId,
-        limit: 100,
-        created: { gte: startTimestamp },
+      const customers = await findDonorCustomerIds(stripe, session.email);
+      const charges = await listDonorCharges(stripe, customers, {
+        gte: startTimestamp,
       });
 
-      const successfulCharges = charges.data.filter(
+      const successfulCharges = charges.filter(
         (c) => c.status === "succeeded",
       );
       const totalAmount = successfulCharges.reduce(
@@ -662,7 +674,7 @@ export async function registerRoutes(
             ),
           );
 
-        if (!session || !session.stripeCustomerId) {
+        if (!session) {
           return res.status(401).json({ error: "Invalid session" });
         }
 
@@ -671,7 +683,9 @@ export async function registerRoutes(
         // Verify this subscription belongs to the customer
         const subscription =
           await stripe.subscriptions.retrieve(subscriptionId);
-        if (subscription.customer !== session.stripeCustomerId) {
+        const owner = customerIdOf(subscription.customer);
+        const customers = await findDonorCustomerIds(stripe, session.email);
+        if (!owner || !customers.includes(owner)) {
           return res.status(403).json({ error: "Unauthorized" });
         }
 
@@ -748,7 +762,7 @@ export async function registerRoutes(
             ),
           );
 
-        if (!session || !session.stripeCustomerId) {
+        if (!session) {
           return res.status(401).json({ error: "Invalid session" });
         }
 
@@ -757,7 +771,9 @@ export async function registerRoutes(
         // Verify this subscription belongs to the customer
         const subscription =
           await stripe.subscriptions.retrieve(subscriptionId);
-        if (subscription.customer !== session.stripeCustomerId) {
+        const owner = customerIdOf(subscription.customer);
+        const customers = await findDonorCustomerIds(stripe, session.email);
+        if (!owner || !customers.includes(owner)) {
           return res.status(403).json({ error: "Unauthorized" });
         }
 

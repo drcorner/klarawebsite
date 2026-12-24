@@ -91,7 +91,8 @@ test("codes can be requested repeatedly for different emails", async () => {
 test("no code reaches the logs, even when a step fails", async () => {
   const email = "d@example.org";
   mailError = new Error("socket hang up");
-  assert.equal((await post("/api/donor/send-code", { email })).status, 200);
+  // The donor is told when the email could not be sent.
+  assert.equal((await post("/api/donor/send-code", { email })).status, 502);
   mailError = undefined;
 
   const { code } = mailed.at(-1)!;
