@@ -52,7 +52,7 @@ export default function PartnerSection() {
           <p className="scripture text-gold">
             “And let us consider how to stir up one another to love and good works.”
           </p>
-          <cite className="mt-5 block text-cream/85 not-italic font-medium">Hebrews 10:24</cite>
+          <cite className="mt-5 block text-cream/85 not-italic font-medium">Hebrews 10:24 (ESV)</cite>
         </blockquote>
       </div>
 

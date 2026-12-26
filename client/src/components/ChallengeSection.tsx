@@ -122,7 +122,7 @@ export default function ChallengeSection() {
             “See to it that no one takes you captive by philosophy and empty deceit, according to human tradition, according to the elemental spirits of the world, and not according to Christ.”
           </p>
           <cite className="mt-5 block text-charcoal-muted not-italic font-medium">
-            Colossians 2:8
+            Colossians 2:8 (ESV)
           </cite>
         </blockquote>
       </div>
