@@ -15,8 +15,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import churchImage from "@assets/generated_images/church_small_group_bible_study.png";
 import { useState } from "react";
-import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
-import EmailGateModal from "@/components/EmailGateModal";
+import WhitePaperDialog from "@/components/WhitePaperDialog";
 
 const approachItems = [
   {
@@ -46,23 +45,8 @@ const approachItems = [
 ];
 
 export default function About() {
-  const getRecaptchaToken = useRecaptchaToken();
   const [showEmailGate, setShowEmailGate] = useState(false);
 
-  const handleWhitepaperEmailSubmit = async (email: string) => {
-    const recaptchaToken = await getRecaptchaToken("whitepaper");
-    const res = await fetch("/api/whitepaper/download", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, recaptchaToken }),
-    });
-
-    if (!res.ok) {
-      throw new Error("Tracking failed");
-    }
-
-    window.open("/klara-project-white-paper.pdf", "_blank");
-  };
   return (
     <div className="min-h-screen bg-cream">
       <Header />
@@ -147,12 +131,6 @@ export default function About() {
                 Our founding white paper gives a fuller analysis of the challenges
                 Christians face in AI development and a detailed plan for engagement.
               </p>
-              {/* <a
-                href="/klara-project-white-paper.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                download
-              > */}
               <Button
                 className="bg-primary text-cream"
                 onClick={() => setShowEmailGate(true)}
@@ -161,7 +139,6 @@ export default function About() {
                 <Download className="w-4 h-4 mr-2" />
                 Download White Paper (PDF)
               </Button>
-              {/* </a> */}
             </Card>
           </div>
         </section>
@@ -319,11 +296,7 @@ export default function About() {
             </div>
           </div>
         </section>
-        <EmailGateModal
-          isOpen={showEmailGate}
-          onClose={() => setShowEmailGate(false)}
-          onSubmit={handleWhitepaperEmailSubmit}
-        />
+        <WhitePaperDialog isOpen={showEmailGate} onClose={() => setShowEmailGate(false)} />
       </main>
       <Footer />
     </div>

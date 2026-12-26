@@ -27,7 +27,7 @@ export default function ResponseSection() {
           ))}
         </div>
 
-        <Button asChild variant="outline" size="lg" className="mt-10 md:mt-14 border-primary/50 text-primary rounded-full group font-semibold">
+        <Button asChild variant="outline" size="lg" className="mt-10 md:mt-14 max-w-full px-5 sm:px-8 border-primary/50 text-primary rounded-full group font-semibold">
           <Link href="/about" data-testid="button-see-building">
             Learn more about our mission
             <ArrowRight className="transition-transform group-hover:translate-x-1" />

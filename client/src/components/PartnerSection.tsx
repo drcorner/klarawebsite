@@ -1,28 +1,11 @@
 import { useState } from "react";
-import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
 import { Link } from "wouter";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import EmailGateModal from "@/components/EmailGateModal";
+import WhitePaperDialog from "@/components/WhitePaperDialog";
 
 export default function PartnerSection() {
-  const getRecaptchaToken = useRecaptchaToken();
   const [showEmailGate, setShowEmailGate] = useState(false);
-
-  const handleWhitepaperEmailSubmit = async (email: string) => {
-    const recaptchaToken = await getRecaptchaToken("whitepaper");
-    const res = await fetch("/api/whitepaper/download", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, recaptchaToken }),
-    });
-
-    if (!res.ok) {
-      throw new Error("Tracking failed");
-    }
-
-    window.open("/klara-project-white-paper.pdf", "_blank");
-  };
 
   return (
     <section className="bg-primary text-cream py-16 md:py-28">
@@ -73,11 +56,7 @@ export default function PartnerSection() {
         </blockquote>
       </div>
 
-      <EmailGateModal
-        isOpen={showEmailGate}
-        onClose={() => setShowEmailGate(false)}
-        onSubmit={handleWhitepaperEmailSubmit}
-      />
+      <WhitePaperDialog isOpen={showEmailGate} onClose={() => setShowEmailGate(false)} />
     </section>
   );
 }
