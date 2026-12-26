@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T17:05:57Z",
+  "title": "Design System: Klara Project",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Klara Navy",
+        "canonical": "hsl(220 50% 28%)",
+        "tonalRamp": [
+          "#040A1B",
+          "#182640",
+          "#2F4266",
+          "#4A6391",
+          "#6983B3",
+          "#92A8D1",
+          "#B9CBED",
+          "#E6EFFE"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Window Gold",
+        "canonical": "#E8A850",
+        "tonalRamp": [
+          "#150800",
+          "#372100",
+          "#5C3A02",
+          "#86580C",
+          "#AE7622",
+          "#CD9E61",
+          "#EAC394",
+          "#FFEBD4"
+        ]
+      },
+      "gold-dark": {
+        "role": "secondary",
+        "displayName": "Deep Gold",
+        "canonical": "#D08830",
+        "tonalRamp": [
+          "#160700",
+          "#392000",
+          "#5F3803",
+          "#8B550C",
+          "#B37322",
+          "#D29B61",
+          "#EEC194",
+          "#FEEBD8"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Signal Orange",
+        "canonical": "#F97316",
+        "tonalRamp": [
+          "#1B0400",
+          "#421800",
+          "#6D2C00",
+          "#9E4505",
+          "#CE5D0E",
+          "#EE8A55",
+          "#FFB895",
+          "#FFEAE0"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Pane",
+        "canonical": "#FAFAFA",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#A8A8A8",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "cream-dark": {
+        "role": "neutral",
+        "displayName": "Shaded Pane",
+        "canonical": "#F5F5F5",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#A8A8A8",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1E293B",
+        "tonalRamp": [
+          "#070B12",
+          "#202732",
+          "#3A4352",
+          "#586477",
+          "#788498",
+          "#9EA8BA",
+          "#C2CBD9",
+          "#E8EFFA"
+        ]
+      },
+      "charcoal-muted": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#070B12",
+          "#1F2732",
+          "#394352",
+          "#576477",
+          "#768498",
+          "#9DA9BA",
+          "#C2CBD9",
+          "#E8EFFA"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "hsl(30 20% 97%)",
+        "tonalRamp": [
+          "#0C0B0B",
+          "#272626",
+          "#434241",
+          "#646362",
+          "#848382",
+          "#A9A7A7",
+          "#CBCACA",
+          "#EFEEEE"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Field Ink",
+        "canonical": "hsl(20 15% 20%)",
+        "tonalRamp": [
+          "#0E0A08",
+          "#2B2522",
+          "#49403C",
+          "#6C605B",
+          "#8C807B",
+          "#B0A5A1",
+          "#D1C8C5",
+          "#F3EDEA"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "hsl(30 10% 88%)",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#272625",
+          "#444240",
+          "#656360",
+          "#858380",
+          "#A9A7A5",
+          "#CCCAC8",
+          "#EFEEED"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "hsl(0 45% 45%)",
+        "tonalRamp": [
+          "#1F0002",
+          "#471012",
+          "#6F2627",
+          "#9F403F",
+          "#C3625F",
+          "#E18E89",
+          "#FBB6B2",
+          "#FEE9E7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage headline only."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "Main heading on inside pages."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Scripture and quotations."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "`shadow-sm`, for cards."
+      },
+      {
+        "name": "raised",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "`shadow-md`, for card hover."
+      },
+      {
+        "name": "floating",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "`shadow-lg`, for the mobile menu and cookie notice."
+      }
+    ],
+    "motion": [
+      {
+        "name": "default",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color, shadow, and arrow transitions."
+      },
+      {
+        "name": "card-hover",
+        "value": "300ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Story and program card hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Used when the visitor asks for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "description": "Main action on light bands.",
+      "html": "<button class=\"ds-btn-primary\">Donate <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 32px;box-sizing:border-box;border:1px solid transparent;border-radius:9999px;background:#243C6B;color:#FAFAFA;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;}.ds-btn-primary:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,.03)}.ds-btn-primary:active{box-shadow:inset 0 0 0 100px rgba(0,0,0,.08)}.ds-btn-primary:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-btn-primary:disabled{opacity:.5}.ds-btn-primary svg{transition:transform .15s}.ds-btn-primary:hover svg{transform:translateX(4px)}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "description": "Main action on navy and dark bands.",
+      "html": "<div class=\"ds-inverse-band\"><button class=\"ds-btn-inverse\">Donate <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-inverse-band{background:#243C6B;padding:24px}.ds-btn-inverse{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 32px;box-sizing:border-box;border:1px solid transparent;border-radius:9999px;background:#FAFAFA;color:#243C6B;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;}.ds-btn-inverse:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,.03)}.ds-btn-inverse:active{box-shadow:inset 0 0 0 100px rgba(0,0,0,.08)}.ds-btn-inverse:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-btn-inverse:disabled{opacity:.5}.ds-btn-inverse svg{transition:transform .15s}.ds-btn-inverse:hover svg{transform:translateX(4px)}",
+      "refersTo": "button-inverse"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "description": "Second action on light bands.",
+      "html": "<button class=\"ds-btn-outline\">Learn more</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 32px;box-sizing:border-box;border:1px solid transparent;border-radius:9999px;background:transparent;color:#3B302B;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;border-color:rgba(0,0,0,.1);}.ds-btn-outline:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,.03)}.ds-btn-outline:active{box-shadow:inset 0 0 0 100px rgba(0,0,0,.08)}.ds-btn-outline:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-btn-outline:disabled{opacity:.5}.ds-btn-outline svg{transition:transform .15s}.ds-btn-outline:hover svg{transform:translateX(4px)}"
+    },
+    {
+      "name": "Form Button",
+      "kind": "button",
+      "description": "Submits a form.",
+      "html": "<button class=\"ds-btn-form\">Complete Donation</button>",
+      "css": ".ds-btn-form{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 32px;box-sizing:border-box;border:1px solid transparent;border-radius:6px;background:#243C6B;color:#FAFAFA;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;width:100%;}.ds-btn-form:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,.03)}.ds-btn-form:active{box-shadow:inset 0 0 0 100px rgba(0,0,0,.08)}.ds-btn-form:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-btn-form:disabled{opacity:.5}.ds-btn-form svg{transition:transform .15s}.ds-btn-form:hover svg{transform:translateX(4px)}",
+      "refersTo": "button-form"
+    },
+    {
+      "name": "Donation Amounts",
+      "kind": "custom",
+      "description": "Choice row; the selected choice turns navy.",
+      "html": "<div class=\"ds-amounts\"><button class=\"ds-amount\" aria-pressed=\"false\">$25</button><button class=\"ds-amount ds-amount-on\" aria-pressed=\"true\">$50</button><button class=\"ds-amount\" aria-pressed=\"false\">$100</button></div>",
+      "css": ".ds-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ds-amount{padding:12px 16px;border:2px solid #E3E0DD;border-radius:6px;background:#FAFAFA;color:#1E293B;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-amount:hover{border-color:#243C6B}.ds-amount-on,.ds-amount:active{background:#243C6B;border-color:#243C6B;color:#FAFAFA}.ds-amount:focus-visible{outline:2px solid #243C6B;outline-offset:2px}",
+      "refersTo": "amount-option"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Labeled form field.",
+      "html": "<label class=\"ds-field\">Email *<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:500;color:#3B302B}.ds-input{display:block;width:100%;height:36px;margin-top:4px;padding:8px 12px;box-sizing:border-box;border:1px solid #3B302B;border-radius:6px;background:#F9F7F6;color:#3B302B;font-family:'IBM Plex Sans',sans-serif;font-size:14px}.ds-input::placeholder{color:#70635C}.ds-input:focus-visible{outline:2px solid #243C6B;outline-offset:2px}",
+      "refersTo": "input"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "description": "Program status.",
+      "html": "<span class=\"ds-chip\">Coming Soon</span>",
+      "css": ".ds-chip{display:inline-block;padding:4px 12px;border-radius:9999px;background:rgba(30,41,59,.05);color:#475569;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;line-height:16px}",
+      "refersTo": "status-chip"
+    },
+    {
+      "name": "Mission Card",
+      "kind": "card",
+      "description": "Card with a short accent bar.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-bar\"></div><h3 class=\"ds-card-title\">Equip</h3><p class=\"ds-card-text\">We equip churches with practical resources for the AI age.</p></div>",
+      "css": ".ds-card{padding:32px;border:1px solid rgba(30,41,59,.05);border-radius:16px;background:#FAFAFA;box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);transition:box-shadow .15s;font-family:'IBM Plex Sans',sans-serif;}.ds-card:hover{box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)}.ds-card-bar{width:48px;height:4px;margin-bottom:24px;border-radius:9999px;background:#243C6B}.ds-card-title{margin:0 0 12px;font-size:20px;font-weight:700;line-height:28px;color:#1E293B}.ds-card-text{margin:0;font-size:16px;line-height:26px;color:#475569}",
+      "refersTo": "card"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Header links; the current page is solid navy.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-on\" href=\"#\" aria-current=\"page\">About</a><a class=\"ds-nav-item\" href=\"#\">Next Generation</a><a class=\"ds-nav-item\" href=\"#\">Get Involved</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;padding:11px 16px;background:rgba(250,250,250,.9);border-bottom:1px solid rgba(30,41,59,.05)}.ds-nav-item{padding:8px 16px;border-radius:9999px;color:#3B302B;font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:500;line-height:24px;text-decoration:none}.ds-nav-item:hover{background:rgba(0,0,0,.03)}.ds-nav-item:active{background:rgba(0,0,0,.08)}.ds-nav-item:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-nav-on,.ds-nav-on:hover{background:#243C6B;color:#FAFAFA}",
+      "refersTo": "nav-item-active"
+    },
+    {
+      "name": "Scripture Block",
+      "kind": "custom",
+      "description": "Scripture with its reference.",
+      "html": "<blockquote class=\"ds-scripture\"><p>\"And let us consider how to stir up one another to love and good works.\"</p><cite>Hebrews 10:24</cite></blockquote>",
+      "css": ".ds-scripture{max-width:768px;margin:0 auto;text-align:center;color:#1E293B}.ds-scripture p{margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-style:italic;line-height:32px}.ds-scripture cite{display:block;margin-top:16px;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-style:normal;font-weight:500;color:#475569}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear Window",
+    "overview": "The name Klara comes from the German word for \"clear,\" and the design takes that literally. Pages are light, open, and plain. Nothing stands between the reader and the point: near-white ground, dark ink, one navy for action, and room around the words.\n\nClear does not mean cold. Serif headings and italic scripture give the site a voice older than software. Photographs show people talking with each other. Gold appears in small amounts, like light through the glass.\n\nThe site speaks about AI and human dignity, so it must not look like an AI product launch. It uses no gradient text, glows, pulsing dots, or bouncing arrows. This file replaces the terracotta palette and gradient treatments in `design_guidelines.md`.",
+    "keyCharacteristics": [
+      "Near-white pages with alternating light bands and a few dark navy-charcoal bands",
+      "One action color: navy",
+      "Serif for headings and scripture; sans serif for everything people read or use",
+      "Pill-shaped calls to action; slightly rounded form controls",
+      "Thin borders and faint shadows"
+    ],
+    "rules": [
+      {
+        "name": "The One Action Rule",
+        "body": "If it is navy and solid, it can be pressed or it is selected. On navy and dark bands, the main action inverts to a near-white fill with navy text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Needs Dark Rule",
+        "body": "Gold text belongs on dark bands, where contrast is about 7:1 on Ink. On light bands it falls to about 2:1 and fails accessibility.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mission Order Rule",
+        "body": "When Equip, Engage, and Empower appear together, they are navy, gold, and orange, in that order.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks Rule",
+        "body": "Use the serif for headings and quotations. Never use it for body text, buttons, labels, or form text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Write headings in sentence case. Reserve capitals for the logo tagline, section labels, story categories, and footer headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Dark Rule",
+        "body": "Dark bands mark a change of weight: urgency, partnership, the closing call to action, and the footer. Everything else stays light.",
+        "section": "layout"
+      },
+      {
+        "name": "The Border First Rule",
+        "body": "A card is defined by its hairline border. If a card needs a heavy shadow to be seen, change the band behind it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill and Form Rule",
+        "body": "Buttons that lead somewhere are pills. Buttons and options inside a form have 6px corners. The footer newsletter signup is the one pill-shaped form.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use navy (#243C6B) for every main action on light bands, and near-white (#FAFAFA) for main actions on dark bands.",
+      "Do use pills for navigation and calls to action, and 6px corners inside forms.",
+      "Do set scripture in Source Serif 4 italic with its reference.",
+      "Do alternate #FAFAFA and #F5F5F5 bands to separate sections.",
+      "Do use the color tokens in `tailwind.config.ts` and `client/src/index.css` instead of new hex values.",
+      "Do keep text contrast at 4.5:1 or higher (3:1 for large text) and honor reduced-motion settings.",
+      "Do show real people in conversation, and label any AI-generated image legibly."
+    ],
+    "donts": [
+      "Don't use gradient text, glows, pulsing dots, or bouncing arrows.",
+      "Don't set gold (#E8A850), deep gold (#D08830), or orange (#F97316) as text on light bands.",
+      "Don't place a solid navy button on an Ink band without another cue; the two colors contrast at only 1.35:1.",
+      "Don't use terracotta (#B85C38) or the unused teal colors in `tailwind.config.ts`.",
+      "Don't add a thick colored stripe to one side of a card; use the short accent bar instead.",
+      "Don't add a dark theme on the strength of the `.dark` values in `index.css`; no page uses them."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "737b47ec6cdf9746f404321112c9b12cb4a2cc9859b871a4c98381e2646d755d"
+  }
+}
