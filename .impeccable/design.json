@@ -290,7 +290,7 @@
       "kind": "button",
       "description": "Second action on light bands.",
       "html": "<button class=\"ds-btn-outline\">Learn more</button>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 32px;box-sizing:border-box;border:1px solid transparent;border-radius:9999px;background:transparent;color:#3B302B;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;border-color:rgba(0,0,0,.1);}.ds-btn-outline:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,.03)}.ds-btn-outline:active{box-shadow:inset 0 0 0 100px rgba(0,0,0,.08)}.ds-btn-outline:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-btn-outline:disabled{opacity:.5}.ds-btn-outline svg{transition:transform .15s}.ds-btn-outline:hover svg{transform:translateX(4px)}"
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 32px;box-sizing:border-box;border:1px solid transparent;border-radius:9999px;background:transparent;color:#243C6B;font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:600;line-height:24px;cursor:pointer;border-color:#243C6B;}.ds-btn-outline:hover{box-shadow:inset 0 0 0 100px rgba(0,0,0,.03)}.ds-btn-outline:active{box-shadow:inset 0 0 0 100px rgba(0,0,0,.08)}.ds-btn-outline:focus-visible{outline:1px solid #243C6B;outline-offset:1px}.ds-btn-outline:disabled{opacity:.5}.ds-btn-outline svg{transition:transform .15s}.ds-btn-outline:hover svg{transform:translateX(4px)}"
     },
     {
       "name": "Form Button",
@@ -421,6 +421,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "737b47ec6cdf9746f404321112c9b12cb4a2cc9859b871a4c98381e2646d755d"
+    "digest": "3ea032e4310201ff31ecbe77f750132058dbe141ff689738502102d24f8b05c4"
   }
 }

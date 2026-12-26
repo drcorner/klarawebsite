@@ -249,7 +249,7 @@ export default function DonationForm({
             impactStatements[currentAmount] && (
               <div className="bg-gold/10 border border-gold/30 rounded-lg p-4">
                 <p className="text-charcoal text-sm">
-                  <strong className="text-gold">${currentAmount}/month</strong>{" "}
+                  <strong>${currentAmount}/month</strong>{" "}
                   {impactStatements[currentAmount]}
                 </p>
               </div>
@@ -391,7 +391,7 @@ export default function DonationForm({
               <Button
                 key={amount}
                 variant="outline"
-                className="border-gold text-gold font-semibold"
+                className="border-gold text-charcoal font-semibold"
                 onClick={() => {
                   setFrequency("one-time");
                   setSelectedAmount(null);
@@ -416,7 +416,7 @@ export default function DonationForm({
           <Button
             asChild
             variant="outline"
-            className="border-primary text-primary max-w-full whitespace-normal text-center"
+            className="border-primary text-primary rounded-full max-w-full whitespace-normal text-center"
           >
             <a
               href="mailto:info@klaraproject.org?subject=Conversation%20with%20the%20founder"

@@ -517,7 +517,7 @@ export default function GetInvolved() {
                   >
                     <Button
                       variant="outline"
-                      className="border-primary text-primary"
+                      className="border-primary text-primary rounded-full"
                       data-testid="button-share-facebook"
                     >
                       <Facebook className="w-4 h-4 mr-2" />
@@ -531,7 +531,7 @@ export default function GetInvolved() {
                   >
                     <Button
                       variant="outline"
-                      className="border-primary text-primary"
+                      className="border-primary text-primary rounded-full"
                       data-testid="button-share-twitter"
                     >
                       <Twitter className="w-4 h-4 mr-2" />
@@ -545,7 +545,7 @@ export default function GetInvolved() {
                   >
                     <Button
                       variant="outline"
-                      className="border-primary text-primary"
+                      className="border-primary text-primary rounded-full"
                       data-testid="button-share-linkedin"
                     >
                       <Linkedin className="w-4 h-4 mr-2" />
@@ -554,7 +554,7 @@ export default function GetInvolved() {
                   </a>
                   <Button
                     variant="outline"
-                    className="border-primary text-primary"
+                    className="border-primary text-primary rounded-full"
                     onClick={handleCopyLink}
                     data-testid="button-copy-link"
                   >
@@ -595,7 +595,7 @@ export default function GetInvolved() {
                 </p>
                 <Link href="/donate">
                   <Button
-                    className="bg-primary text-cream font-semibold"
+                    className="bg-primary text-cream font-semibold rounded-full px-8"
                     data-testid="button-donate"
                   >
                     Donate

@@ -44,7 +44,7 @@ export default function WhatYourGiftSupports() {
       </div>
 
       <blockquote className="mt-12 text-center">
-        <p className="font-serif text-xl md:text-2xl text-gold italic leading-relaxed">
+        <p className="font-serif text-xl md:text-2xl text-charcoal italic leading-relaxed">
           "And let us consider how to stir up one another to love and good works."
         </p>
         <cite className="mt-3 block text-charcoal-muted not-italic">

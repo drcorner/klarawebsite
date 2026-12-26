@@ -1,3 +1,5 @@
+> **Superseded.** `DESIGN.md` is the current design authority. The terracotta palette, gradient treatments, and other rules below are kept for history only. Do not use them for new work.
+
 # Klara Project - Design Guidelines
 
 ## Design Philosophy

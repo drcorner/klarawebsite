@@ -40,7 +40,7 @@ const challenges = [
 const getCardColors = (index: number) => {
   const isEven = index % 2 === 0;
   return {
-    accentColor: isEven ? "text-primary" : "text-gold-dark",
+    accentColor: isEven ? "text-primary" : "text-charcoal",
     bgColor: isEven ? "bg-primary/5" : "bg-gold/5",
   };
 };
@@ -53,7 +53,7 @@ export default function ChallengeSection() {
     <section id="challenge-section" className="bg-gradient-to-b from-cream to-cream-dark py-14 md:py-20">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-coral/10 text-coral text-sm font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
             The Challenge
           </span>
           <h2 className="font-serif text-3xl md:text-4xl font-semibold text-charcoal">

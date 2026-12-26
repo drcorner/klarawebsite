@@ -23,7 +23,7 @@ export default function Header() {
         Skip to content
       </a>
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 md:h-20">
           <Logo />
           
           <nav className="hidden md:flex items-center gap-1">

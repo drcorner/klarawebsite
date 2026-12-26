@@ -788,7 +788,7 @@ export default function ManageDonation() {
                     <p className="text-charcoal-muted mb-4">
                       No giving history found for this email address.
                     </p>
-                    <Button asChild className="bg-primary text-cream">
+                    <Button asChild className="bg-primary text-cream rounded-full">
                       <a href="/donate">Make Your First Gift</a>
                     </Button>
                   </CardContent>

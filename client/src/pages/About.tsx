@@ -104,7 +104,8 @@ export default function About() {
         <section className="bg-cream-dark py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Card className="p-8 bg-card border-l-4 border-l-primary">
+              <Card className="p-8 bg-card">
+                <div className="w-12 h-1 bg-primary rounded-full mb-6"></div>
                 <h3 className="font-serif text-2xl font-semibold text-charcoal mb-4">
                   Our mission
                 </h3>
@@ -123,7 +124,8 @@ export default function About() {
                   </li>
                 </ul>
               </Card>
-              <Card className="p-8 bg-card border-l-4 border-l-gold">
+              <Card className="p-8 bg-card">
+                <div className="w-12 h-1 bg-gold rounded-full mb-6"></div>
                 <h3 className="font-serif text-2xl font-semibold text-charcoal mb-4">
                   Our vision
                 </h3>
@@ -154,7 +156,7 @@ export default function About() {
                 download
               > */}
               <Button
-                className="bg-primary text-cream"
+                className="bg-primary text-cream font-semibold rounded-full"
                 onClick={() => setShowEmailGate(true)}
                 data-testid="button-download-whitepaper"
               >

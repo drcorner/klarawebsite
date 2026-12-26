@@ -145,10 +145,10 @@ A cool, quiet palette of navy, ink, and near-white, with gold and orange as smal
 
 ### Secondary
 - **Window Gold** (`gold`): The second line of the homepage headline, scripture, statistics, and links on dark bands. On light bands, use it only for rules, borders, and tints.
-- **Deep Gold** (`gold-dark`): Category labels on gold-tinted story cards. Too light for small text (see Don'ts).
+- **Deep Gold** (`gold-dark`): Small icons beside text, such as in the giving portal. Too light for text on light bands.
 
 ### Tertiary
-- **Signal Orange** (`coral`): The third accent, after navy and gold: the "Empower" rule, one statistic, and the challenge badge.
+- **Signal Orange** (`coral`): The third accent, after navy and gold: the "Empower" rule and one statistic on the dark band.
 
 ### Neutral
 - **Pane** (`cream`): The main page ground, card fill, and text on dark bands. The token is named "cream" but is a neutral near-white.
@@ -227,7 +227,7 @@ Short rounded bars (48px or 64px wide, 4px tall) in an accent color sit above mi
 Plain and confident: solid color, short label, no decoration.
 - **Primary:** Navy fill, near-white text, weight 600, pill shape, at least 42px tall (44px for large). Often ends with a small right arrow that moves 4px on hover.
 - **Inverse:** Near-white fill with navy text. The main action on navy and dark bands.
-- **Outline:** A thin border and no fill on light bands. On photographs and dark bands, 10% near-white fill with near-white text.
+- **Outline:** A thin navy border, navy text, and no fill on light bands. On photographs and dark bands, 10% near-white fill with near-white text.
 - **Form:** Navy fill with 6px corners. Full width when it completes a donation.
 - **Hover and active:** A dark overlay of 3% on hover and 8% on press.
 - **Focus:** A 1px navy ring.
@@ -254,7 +254,7 @@ Clear edges and labels that stay visible.
 
 ### Navigation
 Always present and never loud.
-- **Desktop:** A sticky 64px bar at 90% Pane with a light blur and hairline base. Items are 15px pills; the current page is solid navy. Donate is always solid navy, with "Manage your giving" beneath it.
+- **Desktop:** A sticky 80px bar (64px on mobile) at 90% Pane with a light blur and hairline base. Items are 15px pills; the current page is solid navy. Donate is always solid navy, with "Manage your giving" beneath it.
 - **Mobile:** A menu button opens a full-width panel with 18px items over a 50% Ink scrim.
 - **Skip link:** "Skip to content" appears on keyboard focus.
 
