@@ -331,17 +331,17 @@ export default function ManageDonation() {
         <head>
           <title>Donation Receipt - The Klara Project</title>
           <style>
-            body { font-family: 'IBM Plex Sans', Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
-            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #1E4D4A; padding-bottom: 20px; }
-            .header h1 { color: #1E4D4A; margin: 0 0 5px 0; font-family: Georgia, serif; }
-            .header p { color: #666; margin: 0; font-size: 14px; }
-            .receipt-title { color: #1E4D4A; margin: 30px 0 20px 0; font-size: 18px; }
-            .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
-            .detail-label { color: #666; }
-            .detail-value { color: #2D2A27; font-weight: 500; }
-            .amount { color: #1E4D4A; font-size: 24px; font-weight: bold; }
-            .tax-notice { background: rgba(201, 169, 98, 0.15); border-left: 4px solid #C9A962; padding: 15px; margin: 30px 0; font-size: 13px; color: #666; }
-            .footer { margin-top: 40px; text-align: center; color: #999; font-size: 12px; }
+            body { font-family: 'IBM Plex Sans', Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; color: #1E293B; }
+            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #243C6B; padding-bottom: 20px; }
+            .header h1 { color: #243C6B; margin: 0 0 5px 0; font-family: Georgia, serif; }
+            .header p { color: #475569; margin: 0; font-size: 14px; }
+            .receipt-title { color: #243C6B; margin: 30px 0 20px 0; font-size: 18px; }
+            .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #E3E0DD; }
+            .detail-label { color: #475569; }
+            .detail-value { color: #1E293B; font-weight: 500; }
+            .amount { color: #243C6B; font-size: 24px; font-weight: bold; }
+            .tax-notice { background: #F9F6F1; border: 1px solid #E8A850; padding: 15px; margin: 30px 0; font-size: 13px; color: #475569; }
+            .footer { margin-top: 40px; text-align: center; color: #475569; font-size: 12px; }
             @media print { body { margin: 0; } }
           </style>
         </head>
@@ -409,8 +409,8 @@ export default function ManageDonation() {
       
       const donationsHtml = data.donations.map((d: { date: string; amount: number; id: string }) => `
         <tr>
-          <td style="padding: 8px 0; border-bottom: 1px solid #eee;">${d.date}</td>
-          <td style="padding: 8px 0; border-bottom: 1px solid #eee; text-align: right;">${formatAmount(d.amount)}</td>
+          <td style="padding: 8px 0; border-bottom: 1px solid #E3E0DD;">${d.date}</td>
+          <td style="padding: 8px 0; border-bottom: 1px solid #E3E0DD; text-align: right;">${formatAmount(d.amount)}</td>
         </tr>
       `).join('');
 
@@ -420,20 +420,20 @@ export default function ManageDonation() {
         <head>
           <title>${data.year} Giving Statement - The Klara Project</title>
           <style>
-            body { font-family: 'IBM Plex Sans', Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
-            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #1E4D4A; padding-bottom: 20px; }
-            .header h1 { color: #1E4D4A; margin: 0 0 5px 0; font-family: Georgia, serif; }
-            .header p { color: #666; margin: 0; font-size: 14px; }
-            .statement-title { color: #1E4D4A; margin: 30px 0 10px 0; font-size: 18px; }
-            .donor-info { background: #f5f5f5; padding: 15px; margin-bottom: 20px; }
+            body { font-family: 'IBM Plex Sans', Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; color: #1E293B; }
+            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #243C6B; padding-bottom: 20px; }
+            .header h1 { color: #243C6B; margin: 0 0 5px 0; font-family: Georgia, serif; }
+            .header p { color: #475569; margin: 0; font-size: 14px; }
+            .statement-title { color: #243C6B; margin: 30px 0 10px 0; font-size: 18px; }
+            .donor-info { background: #F1ECE4; padding: 15px; margin-bottom: 20px; }
             table { width: 100%; border-collapse: collapse; }
-            th { text-align: left; padding: 10px 0; border-bottom: 2px solid #1E4D4A; color: #1E4D4A; }
+            th { text-align: left; padding: 10px 0; border-bottom: 2px solid #243C6B; color: #243C6B; }
             th:last-child { text-align: right; }
-            .total-row { font-weight: bold; border-top: 2px solid #1E4D4A; }
+            .total-row { font-weight: bold; border-top: 2px solid #243C6B; }
             .total-row td { padding-top: 15px; }
-            .total-amount { color: #1E4D4A; font-size: 20px; }
-            .tax-notice { background: rgba(201, 169, 98, 0.15); border-left: 4px solid #C9A962; padding: 15px; margin: 30px 0; font-size: 13px; color: #666; }
-            .footer { margin-top: 40px; text-align: center; color: #999; font-size: 12px; }
+            .total-amount { color: #243C6B; font-size: 20px; }
+            .tax-notice { background: #F9F6F1; border: 1px solid #E8A850; padding: 15px; margin: 30px 0; font-size: 13px; color: #475569; }
+            .footer { margin-top: 40px; text-align: center; color: #475569; font-size: 12px; }
             @media print { body { margin: 0; } }
           </style>
         </head>
