@@ -148,36 +148,36 @@ The Klara Project Team
 `,
     html: `
       <div style="font-family: 'IBM Plex Sans', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background-color: #FAF8F5; padding: 30px; border-radius: 8px;">
-          <h1 style="color: #243A5E; font-family: 'Source Serif 4', Georgia, serif; margin-bottom: 20px;">
+        <div style="background-color: #F9F6F1; padding: 30px; border-radius: 8px;">
+          <h1 style="color: #243C6B; font-family: 'Source Serif 4', Georgia, serif; margin-bottom: 20px;">
             Thank You for Your Generosity
           </h1>
 
-          <p style="color: #2D2A27; font-size: 16px; margin-bottom: 20px;">
+          <p style="color: #1E293B; font-size: 16px; margin-bottom: 20px;">
             Dear ${details.donorName},
           </p>
 
-          <p style="color: #2D2A27; font-size: 16px; margin-bottom: 20px;">
+          <p style="color: #1E293B; font-size: 16px; margin-bottom: 20px;">
             Thank you for your generous <strong>${donationType.toLowerCase()}</strong> donation of
-            <strong style="color: #243A5E;">${formattedAmount}</strong> to The Klara Project!
+            <strong style="color: #243C6B;">${formattedAmount}</strong> to The Klara Project!
           </p>
 
-          <p style="color: #2D2A27; font-size: 16px; margin-bottom: 30px;">
+          <p style="color: #1E293B; font-size: 16px; margin-bottom: 30px;">
             Your support helps us equip churches with practical resources for the AI age. Your donation will fund curriculum development, educational grants for students exploring faith and technology, and the infrastructure we need to serve you and our churches well.
           </p>
 
-          <div style="background-color: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-            <h2 style="color: #243A5E; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; border-bottom: 2px solid #C9A962; padding-bottom: 8px;">
+          <div style="background-color: #fff; border: 1px solid #E3E0DD; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+            <h2 style="color: #243C6B; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #E8A850; padding-bottom: 8px;">
               Donation Details - Keep for Your Records
             </h2>
-            <table style="width: 100%; color: #2D2A27; font-size: 14px;">
+            <table style="width: 100%; color: #1E293B; font-size: 14px;">
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Date:</td>
                 <td style="padding: 8px 0;">${formattedDate}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Amount:</td>
-                <td style="padding: 8px 0; color: #243A5E; font-weight: bold;">${formattedAmount}</td>
+                <td style="padding: 8px 0; color: #243C6B; font-weight: bold;">${formattedAmount}</td>
               </tr>
               <tr>
                 <td style="padding: 8px 0; font-weight: bold;">Type:</td>
@@ -194,29 +194,29 @@ The Klara Project Team
             </table>
           </div>
 
-          <div style="background-color: #C9A962; background-color: rgba(201, 169, 98, 0.15); border-left: 4px solid #C9A962; padding: 15px; margin-bottom: 20px; border-radius: 0 8px 8px 0;">
-            <h3 style="color: #2D2A27; font-size: 14px; margin: 0 0 10px 0;">Tax Information</h3>
-            <p style="color: #666; font-size: 13px; margin: 0;">
+          <div style="background-color: #fff; border: 1px solid #E8A850; padding: 15px; margin-bottom: 20px; border-radius: 8px;">
+            <h3 style="color: #1E293B; font-size: 14px; margin: 0 0 10px 0;">Tax Information</h3>
+            <p style="color: #475569; font-size: 13px; margin: 0;">
               Klara Project, Inc. is a 501(c)(3) tax-exempt organization (EIN: 41-2660092). Your donation is tax-deductible to the full extent allowed by law. No goods or services were provided in exchange for this contribution. Please retain this email as your official donation receipt.
             </p>
           </div>
 
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${details.manageUrl}" style="display: inline-block; background-color: #243A5E; color: #FAF8F5; text-decoration: none; padding: 12px 30px; border-radius: 6px; font-weight: bold;">
+            <a href="${details.manageUrl}" style="display: inline-block; background-color: #243C6B; color: #F9F6F1; text-decoration: none; padding: 12px 30px; border-radius: 9999px; font-weight: bold;">
               Manage Your Donation
             </a>
-            <p style="color: #666; font-size: 12px; margin-top: 10px;">
+            <p style="color: #475569; font-size: 12px; margin-top: 10px;">
               Increase, decrease, or cancel your donation at any time
             </p>
           </div>
 
-          <p style="color: #2D2A27; font-size: 16px; margin-top: 30px;">
+          <p style="color: #1E293B; font-size: 16px; margin-top: 30px;">
             With gratitude,<br>
             <strong>The Klara Project Team</strong>
           </p>
         </div>
 
-        <p style="color: #999; font-size: 12px; text-align: center; margin-top: 20px;">
+        <p style="color: #475569; font-size: 12px; text-align: center; margin-top: 20px;">
           The Klara Project - "Christian Clarity for the AI Age"
         </p>
       </div>
