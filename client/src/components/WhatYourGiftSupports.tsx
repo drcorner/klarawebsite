@@ -48,7 +48,7 @@ export default function WhatYourGiftSupports() {
           "And let us consider how to stir up one another to love and good works."
         </p>
         <cite className="mt-3 block text-charcoal-muted not-italic">
-          Hebrews 10:24
+          Hebrews 10:24 (ESV)
         </cite>
       </blockquote>
     </section>

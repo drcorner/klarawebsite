@@ -173,7 +173,7 @@ export default function GetInvolved() {
 
         {/* Bring Us to Your Church - Prominent Section */}
 
-        <section className="bg-primary py-16 md:py-24">
+        <section id="church" className="bg-primary py-16 md:py-24 scroll-mt-[72px]">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <div className="max-w-3xl mx-auto text-center">
               <div className="w-20 h-20 rounded-full bg-cream/10 flex items-center justify-center mx-auto mb-8">

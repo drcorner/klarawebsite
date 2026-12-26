@@ -84,18 +84,13 @@ export default {
         gold: {
           DEFAULT: "#E8A850",
           muted: "#F0C078",
-          dark: "#D08830",
+          // Dark enough for text on cream (AA).
+          dark: "#8A5A14",
         },
         cream: {
-          DEFAULT: "#FAFAFA",
-          dark: "#F5F5F5",
-          darker: "#EBEBEB",
-        },
-        teal: {
-          DEFAULT: "#0F766E",
-          hover: "#0D6560",
-          light: "#14B8A6",
-          dark: "#0A5752",
+          DEFAULT: "#F9F6F1",
+          dark: "#F1ECE4",
+          darker: "#E6DFD4",
         },
         slate: {
           DEFAULT: "#334155",
