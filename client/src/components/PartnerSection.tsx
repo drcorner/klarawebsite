@@ -42,9 +42,9 @@ export default function PartnerSection() {
           </div>
 
           <p className="mt-7 text-cream/80 leading-relaxed max-w-[62ch]">
-            Secure donations processed by Stripe. Klara Project has applied for 501(c)(3)
-            tax&#8209;exempt status; upon approval, donations will be tax-deductible retroactive
-            to our date of incorporation.
+            Secure donations processed by Stripe. Klara Project, Inc. is a
+            501(c)(3) tax&#8209;exempt organization (EIN: 41&#8209;2660092). Donations are
+            tax-deductible to the full extent allowed by law.
           </p>
         </div>
 

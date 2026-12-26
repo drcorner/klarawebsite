@@ -352,9 +352,9 @@ export default function DonationForm({
 
       <div className="bg-cream-dark border border-border rounded-lg p-4 text-center">
         <p className="text-charcoal-muted text-sm">
-          Klara Project has applied for 501(c)(3) tax-exempt status. Upon
-          approval, donations will be tax-deductible retroactive to our date of
-          incorporation. We will notify donors when approval is received.
+          Klara Project, Inc. is a 501(c)(3) tax-exempt organization (EIN:
+          41&#8209;2660092). Your donation is tax-deductible to the full extent
+          allowed by law.
         </p>
       </div>
 
