@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,23 @@ const navItems = [
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur-lg border-b border-charcoal/5">
+    // No backdrop-filter here: it would trap the fixed menu overlay inside the header.
+    <header className="sticky top-0 z-50 bg-cream border-b border-charcoal/10">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-primary focus:text-cream focus:px-4 focus:py-2 focus:rounded-full focus:text-sm"
@@ -23,109 +37,98 @@ export default function Header() {
         Skip to content
       </a>
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-[72px]">
           <Logo />
-          
-          <nav className="hidden md:flex items-center gap-1">
+
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <Button
-                  variant={location === item.href ? "secondary" : "ghost"}
-                  className={`rounded-full text-[15px] ${
-                    location === item.href ? "bg-primary text-cream" : ""
-                  }`}
-                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+              <Button
+                key={item.href}
+                asChild
+                variant="ghost"
+                className={`rounded-full ${
+                  location === item.href ? "bg-primary text-cream" : ""
+                }`}
+              >
+                <Link
+                  href={item.href}
+                  aria-current={location === item.href ? "page" : undefined}
+                  data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {item.label}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             ))}
-            <div className="ml-3 flex flex-col items-center">
-              <Link href="/donate">
-                <Button
-                  className="bg-gradient-to-r from-primary to-primary/80 text-cream font-semibold rounded-full px-6 shadow-sm shadow-primary/20 text-[15px]"
-                  data-testid="nav-donate"
-                >
-                  Donate
-                </Button>
+            <Button asChild variant="ghost" className="rounded-full font-normal text-charcoal-muted">
+              <Link href="/manage-donation" data-testid="nav-manage-giving">
+                Manage your giving
               </Link>
-              <Link href="/manage-donation">
-                <span
-                  className="inline-flex items-center px-2 py-1 mt-0.5 text-xs text-charcoal-muted hover:text-primary transition-colors"
-                  data-testid="nav-manage-giving"
-                >
-                  Manage your giving
-                </span>
+            </Button>
+            <Button asChild className="ml-3 rounded-full px-6 font-semibold text-cream">
+              <Link href="/donate" data-testid="nav-donate">
+                Donate
               </Link>
-            </div>
+            </Button>
           </nav>
 
           <Button
+            ref={toggleRef}
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden h-11 w-11 -mr-2 [&_svg]:size-6"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
             data-testid="button-menu-toggle"
           >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isMenuOpen ? <X /> : <Menu />}
           </Button>
         </div>
       </div>
 
       {isMenuOpen && (
         <>
-          <div 
-            className="md:hidden fixed inset-0 top-16 bg-charcoal/50 z-40"
-            onClick={() => setIsMenuOpen(false)}
+          <div
+            className="lg:hidden fixed inset-0 top-[73px] bg-charcoal/50 z-40"
+            onClick={closeMenu}
+            aria-hidden="true"
           />
-          <div className="md:hidden fixed left-0 right-0 top-16 bg-cream z-50 border-b border-charcoal/10 shadow-lg">
-            <nav className="flex flex-col p-4 gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
-              <Link href="/">
-                <Button
-                  variant={location === "/" ? "secondary" : "ghost"}
-                  className={`w-full justify-start text-lg rounded-xl ${
-                    location === "/" ? "bg-primary text-cream" : ""
+          <div
+            id="mobile-menu"
+            className="lg:hidden fixed inset-x-0 top-[73px] bg-cream z-50 border-b border-charcoal/10 shadow-lg"
+          >
+            <nav
+              aria-label="Main"
+              className="flex flex-col px-4 md:px-8 pt-2 pb-6 max-h-[calc(100vh-73px)] overflow-y-auto"
+            >
+              {[{ label: "Home", href: "/" }, ...navItems].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  aria-current={location === item.href ? "page" : undefined}
+                  className={`flex items-center min-h-14 border-b border-charcoal/10 font-serif text-xl ${
+                    location === item.href ? "font-semibold text-primary" : "text-charcoal"
                   }`}
-                  onClick={() => setIsMenuOpen(false)}
-                  data-testid="mobile-nav-home"
+                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
-                  Home
-                </Button>
-              </Link>
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  <Button
-                    variant={location === item.href ? "secondary" : "ghost"}
-                    className={`w-full justify-start text-lg rounded-xl ${
-                      location === item.href ? "bg-primary text-cream" : ""
-                    }`}
-                    onClick={() => setIsMenuOpen(false)}
-                    data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    {item.label}
-                  </Button>
+                  {item.label}
                 </Link>
               ))}
-              <div className="mt-4 flex flex-col items-center">
-                <Link href="/donate">
-                  <Button
-                    className="w-full bg-gradient-to-r from-primary to-primary/80 text-cream font-semibold text-lg rounded-full"
-                    onClick={() => setIsMenuOpen(false)}
-                    data-testid="mobile-nav-donate"
-                  >
-                    Donate
-                  </Button>
+              <Button asChild size="lg" className="mt-6 w-full rounded-full text-lg font-semibold text-cream">
+                <Link href="/donate" onClick={closeMenu} data-testid="mobile-nav-donate">
+                  Donate
                 </Link>
-                <Link href="/manage-donation">
-                  <span
-                    className="inline-flex items-center justify-center min-h-[44px] px-4 mt-1 text-sm text-charcoal-muted hover:text-primary transition-colors"
-                    onClick={() => setIsMenuOpen(false)}
-                    data-testid="mobile-nav-manage-giving"
-                  >
-                    Manage your giving
-                  </span>
-                </Link>
-              </div>
+              </Button>
+              <Link
+                href="/manage-donation"
+                onClick={closeMenu}
+                className="mt-2 flex items-center justify-center min-h-11 text-charcoal-muted"
+                data-testid="mobile-nav-manage-giving"
+              >
+                Manage your giving
+              </Link>
             </nav>
           </div>
         </>

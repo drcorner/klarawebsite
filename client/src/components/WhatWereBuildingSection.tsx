@@ -1,63 +1,62 @@
-const items = [
+const inDevelopment = [
   {
     title: "Video-based curriculum",
     description: "A 13-week series for small groups and Sunday school. Each session introduces key concepts, then guides participants in applying biblical principles to AI challenges in their families and workplaces.",
-    status: "In Development",
   },
   {
     title: "Conversation guides",
     description: "Practical frameworks for church leaders: \"When AI Takes Jobs,\" \"Raising Children in the Age of AI,\" \"Christian Ethics for Everyday AI Decisions,\" and \"Relationships in an AI World.\"",
-    status: "In Development",
   },
+];
+
+const comingSoon = [
   {
     title: "Family resources",
     description: "Biblically grounded guidance for parents making decisions about AI tools, educational technology, and home robotics.",
-    status: "Coming Soon",
   },
   {
     title: "Public engagement",
     description: "Coalition building, media presence, and research that show Christians as constructive partners in AI development.",
-    status: "Coming Soon",
   },
 ];
 
 export default function WhatWereBuildingSection() {
   return (
-    <section className="bg-cream py-14 md:py-20">
+    <section className="bg-cream-dark py-16 md:py-28">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="mb-12 text-center">
-          <p className="text-primary uppercase tracking-[0.2em] text-sm font-medium mb-4">
-            Our Programs
-          </p>
-          <h2 className="font-serif text-3xl md:text-4xl font-normal text-charcoal">
-            What we're building
-          </h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {items.map((item, index) => (
-            <div 
-              key={index} 
-              className="group relative p-6 rounded-2xl bg-cream border border-charcoal/10 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
-              data-testid={`card-building-${index}`}
-            >
-              <div className="flex items-start justify-end mb-4">
-                <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                  item.status === "In Development"
-                    ? "bg-primary/10 text-primary"
-                    : "bg-charcoal/5 text-charcoal-muted"
-                }`}>
-                  {item.status}
-                </span>
+        <h2 className="section-title text-charcoal">What we’re building</h2>
+
+        {/* Work under way leads; later work sits beside it at a quieter size. */}
+        <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-y-14 lg:gap-x-16">
+          <div className="lg:col-span-7">
+            <h3 className="pb-4 border-b-2 border-primary font-semibold text-lg text-primary">
+              In development
+            </h3>
+            {inDevelopment.map((item) => (
+              <div key={item.title} className="py-7 border-b border-charcoal/20">
+                <h4 className="font-serif font-semibold text-2xl md:text-3xl tracking-[-0.01em] text-charcoal">
+                  {item.title}
+                </h4>
+                <p className="mt-3 text-charcoal text-lg leading-relaxed max-w-[60ch]">
+                  {item.description}
+                </p>
               </div>
-              <h3 className="font-semibold text-lg text-charcoal mb-2 group-hover:text-primary transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-charcoal-muted text-sm leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <div className="lg:col-span-5">
+            <h3 className="pb-4 border-b-2 border-charcoal/30 font-semibold text-lg text-charcoal-muted">
+              Coming soon
+            </h3>
+            {comingSoon.map((item) => (
+              <div key={item.title} className="py-7 border-b border-charcoal/20">
+                <h4 className="font-serif font-semibold text-xl text-charcoal">{item.title}</h4>
+                <p className="mt-2 text-charcoal-muted leading-relaxed max-w-[52ch]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

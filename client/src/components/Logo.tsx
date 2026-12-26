@@ -7,7 +7,7 @@ interface LogoProps {
 
 export default function Logo({ variant = "default", className = "" }: LogoProps) {
   const textColor = variant === "light" ? "text-cream" : "text-charcoal";
-  const accentColor = variant === "light" ? "text-cream/60" : "text-primary";
+  const accentColor = variant === "light" ? "text-cream/70" : "text-primary";
   
   return (
     <Link href="/" data-testid="link-logo">
@@ -15,7 +15,7 @@ export default function Logo({ variant = "default", className = "" }: LogoProps)
         <span className={`font-serif text-xl md:text-2xl font-normal tracking-tight ${textColor}`}>
           Klara Project
         </span>
-        <span className={`text-[10px] tracking-[0.15em] uppercase font-medium ${accentColor}`}>
+        <span className={`mt-1 text-xs tracking-[0.08em] uppercase font-medium whitespace-nowrap ${accentColor}`}>
           Christian Clarity for the AI Age
         </span>
       </div>

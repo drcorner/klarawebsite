@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const challenges = [
+const FEATURED = 4;
+
+const challenges: { category: string; story: string; showSupport?: boolean }[] = [
   {
     category: "Ministry",
     story: "A pastor uses AI to draft his sermons, saying it frees him for counseling and hospital visits. But part of him misses the wrestling he used to do alone with the text.",
@@ -21,7 +23,8 @@ const challenges = [
   },
   {
     category: "Youth",
-    story: "A 13-year-old girl, already anxious about the future, hears a woman she admires at church say about AI superintelligence, \"I'm glad I won't be around to see it.\" The girl wonders if she'd be better off dead too.",
+    story: "A 13-year-old girl, already anxious about the future, hears a woman she admires at church say about AI superintelligence, \"I'm glad I won't be around to see it.\" The girl wonders if it would be better not to be around.",
+    showSupport: true,
   },
   {
     category: "AI Relationships",
@@ -37,78 +40,88 @@ const challenges = [
   },
 ];
 
-const getCardColors = (index: number) => {
-  const isEven = index % 2 === 0;
-  return {
-    accentColor: isEven ? "text-primary" : "text-gold-dark",
-    bgColor: isEven ? "bg-primary/5" : "bg-gold/5",
-  };
-};
-
 export default function ChallengeSection() {
   const [showAll, setShowAll] = useState(false);
-  const visibleChallenges = showAll ? challenges : challenges.slice(0, 4);
+  const firstExtraStory = useRef<HTMLLIElement>(null);
+  const visibleChallenges = showAll ? challenges : challenges.slice(0, FEATURED);
+
+  // Keyboard and screen reader users continue from the first story just revealed.
+  useEffect(() => {
+    if (showAll) firstExtraStory.current?.focus({ preventScroll: true });
+  }, [showAll]);
 
   return (
-    <section id="challenge-section" className="bg-gradient-to-b from-cream to-cream-dark py-14 md:py-20">
+    <section id="challenge-section" className="bg-cream pt-16 md:pt-28">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-coral/10 text-coral text-sm font-semibold mb-4">
-            The Challenge
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-charcoal">
-            Faithful Christians face new challenges
-          </h2>
-        </div>
+        <div className="lg:grid lg:grid-cols-12 lg:gap-x-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="section-title text-charcoal">
+                Faithful Christians face new challenges
+              </h2>
+              <p className="mt-6 text-charcoal text-lg leading-relaxed max-w-[60ch]">
+                AI is changing how we work, learn, and live faster than most people expected. Families wrestle with AI's influence on their children. Christians form emotional bonds with AI systems that simulate companionship. Deepfakes make it harder to trust what we see and hear. Humanoid robots may enter homes within the next decade, where they would do chores and interact with our families. Churches will soon serve many members who have lost work to AI, while young adults start careers and families in an uncertain economy.
+              </p>
+              <p className="mt-4 text-charcoal text-lg leading-relaxed max-w-[60ch]">
+                Yet many Christians, though grounded in Scripture, feel unprepared to apply biblical principles to these new challenges. Few Christian voices are heard where AI's future is being decided.
+              </p>
+            </div>
+          </div>
 
-        <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-charcoal text-lg leading-relaxed mb-4">
-            AI is changing how we work, learn, and live faster than most people expected. Families wrestle with AI's influence on their children. Christians form emotional bonds with AI systems that simulate companionship. Deepfakes make it harder to trust what we see and hear. Humanoid robots may enter homes within the next decade, where they would do chores and interact with our families. Churches will soon serve many members who have lost work to AI, while young adults start careers and families in an uncertain economy.
-          </p>
-          <p className="text-charcoal text-lg leading-relaxed">
-            Yet many Christians, though grounded in Scripture, feel unprepared to apply biblical principles to these new challenges. Few Christian voices are heard where AI's future is being decided.
-          </p>
-        </div>
+          <div className="mt-12 lg:mt-0 lg:col-span-7">
+            <ul id="challenge-stories" className="border-t border-charcoal/20">
+              {visibleChallenges.map((item, index) => (
+                <li
+                  key={item.category}
+                  ref={index === FEATURED ? firstExtraStory : undefined}
+                  tabIndex={index === FEATURED ? -1 : undefined}
+                  className="py-7 md:py-8 border-b border-charcoal/20 md:grid md:grid-cols-[10rem_1fr] md:gap-x-8 focus:outline-none"
+                >
+                  <h3 className="font-serif text-xl font-semibold text-primary mb-2 md:mb-0">
+                    {item.category}
+                  </h3>
+                  <div>
+                    <p className="text-charcoal text-lg leading-relaxed">{item.story}</p>
+                    {item.showSupport && (
+                      <p className="mt-3 text-charcoal-muted leading-relaxed">
+                        If you or someone you know is thinking about suicide, call or text{" "}
+                        <a href="tel:988" className="text-primary font-medium underline underline-offset-4">988</a>{" "}
+                        in the United States. In other countries, find a helpline at{" "}
+                        <a
+                          href="https://findahelpline.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary font-medium underline underline-offset-4"
+                        >
+                          findahelpline.com
+                        </a>
+                        .
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {visibleChallenges.map((item, index) => {
-            const colors = getCardColors(index);
-            return (
-              <div 
-                key={index}
-                className={`p-5 rounded-2xl ${colors.bgColor} border border-charcoal/5 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300`}
-              >
-                <span className={`text-xs font-semibold ${colors.accentColor} uppercase tracking-wide mb-3 block`}>
-                  {item.category}
-                </span>
-                <p className="text-charcoal text-sm leading-relaxed">
-                  {item.story}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        {!showAll && (
-          <div className="mt-8 text-center">
             <Button
               variant="ghost"
-              onClick={() => setShowAll(true)}
+              onClick={() => setShowAll(!showAll)}
               aria-expanded={showAll}
-              className="text-primary hover:text-primary rounded-full font-medium"
+              aria-controls="challenge-stories"
+              className="mt-4 -ml-4 min-h-11 text-primary rounded-full font-semibold"
               data-testid="button-show-more-stories"
             >
-              Read {challenges.length - visibleChallenges.length} more stories
-              <ChevronDown className="ml-2 h-4 w-4" />
+              {showAll ? "Show fewer stories" : `Read ${challenges.length - FEATURED} more stories`}
+              <ChevronDown className={showAll ? "rotate-180" : ""} />
             </Button>
           </div>
-        )}
+        </div>
 
-        <blockquote className="mt-16 max-w-3xl mx-auto text-center">
-          <p className="font-serif text-xl md:text-2xl text-charcoal italic leading-relaxed">
-            "See to it that no one takes you captive by philosophy and empty deceit, according to human tradition, according to the elemental spirits of the world, and not according to Christ."
+        <blockquote className="mt-14 md:mt-24 py-14 md:py-20 border-t border-charcoal/20 max-w-5xl mx-auto text-center">
+          <p className="scripture text-charcoal">
+            “See to it that no one takes you captive by philosophy and empty deceit, according to human tradition, according to the elemental spirits of the world, and not according to Christ.”
           </p>
-          <cite className="mt-4 block text-charcoal-muted not-italic font-medium">
+          <cite className="mt-5 block text-charcoal-muted not-italic font-medium">
             Colossians 2:8
           </cite>
         </blockquote>

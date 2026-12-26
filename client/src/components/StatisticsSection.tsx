@@ -2,55 +2,46 @@ const stats = [
   {
     value: "2026–2030",
     label: "When the leaders of OpenAI, Anthropic, and Google DeepMind have predicted AI will match human abilities",
-    accent: "text-[hsl(220,70%,75%)]",
   },
   {
     value: "92 Million",
     label: "Jobs the World Economic Forum projects will be displaced by 2030, even as new ones emerge",
-    accent: "text-coral",
   },
   {
     value: "190 Million",
     label: "People using the AI chatbot ChatGPT daily",
-    accent: "text-gold",
   },
 ];
 
 export default function StatisticsSection() {
   return (
-    <section className="bg-charcoal py-14 md:py-20">
+    <section className="bg-charcoal text-cream py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="text-center mb-16">
-          <p className="text-cream/60 uppercase tracking-[0.2em] text-sm font-medium mb-4">
-            The Urgency
-          </p>
-          <h2 className="font-serif text-3xl md:text-4xl font-normal text-cream">
-            AI is already changing work and daily life
-          </h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-          {stats.map((stat, index) => (
+        <h2 className="section-title max-w-[24ch]">
+          AI is already changing work and daily life
+        </h2>
+
+        <dl className="mt-10 md:mt-14 border-t border-cream/25">
+          {stats.map((stat) => (
             <div
-              key={index}
-              className="text-center group"
+              key={stat.value}
+              className="py-6 md:py-8 border-b border-cream/25 md:grid md:grid-cols-12 md:gap-x-16 md:items-center"
             >
-              <p className={`font-serif text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight ${stat.accent} leading-none`}>
+              <dt className="md:col-span-6 lg:col-span-5 font-serif font-semibold text-5xl lg:text-6xl tracking-[-0.02em] leading-none whitespace-nowrap lining-nums">
                 {stat.value}
-              </p>
-              <div className="w-12 h-px bg-cream/20 mx-auto my-6" />
-              <p className="text-cream/70 leading-relaxed text-base max-w-xs mx-auto">
+              </dt>
+              <dd className="mt-3 md:mt-0 md:col-span-6 lg:col-span-7 text-cream/85 text-lg md:text-xl leading-normal max-w-[46ch] [text-wrap:pretty]">
                 {stat.label}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        <blockquote className="mt-16 max-w-3xl mx-auto text-center">
-          <p className="font-serif text-xl md:text-2xl text-cream italic leading-relaxed">
-            "Almost all humans at almost everything"
+        <blockquote className="mt-12 md:mt-16 md:grid md:grid-cols-12 md:gap-x-16">
+          <p className="scripture md:col-span-6 lg:col-span-5">
+            “Almost all humans at almost everything”
           </p>
-          <cite className="mt-4 block text-cream/60 not-italic font-medium">
+          <cite className="mt-4 md:mt-2 md:col-span-6 lg:col-span-7 block text-cream/85 text-lg not-italic leading-normal max-w-[46ch]">
             What AI could surpass within two to three years, according to Dario Amodei, chief executive of Anthropic, in January 2025
           </cite>
         </blockquote>

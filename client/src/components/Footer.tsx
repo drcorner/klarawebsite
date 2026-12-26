@@ -9,7 +9,7 @@ const navLinks = [
   { label: "Next Generation", href: "/next-generation" },
   { label: "Get Involved", href: "/get-involved" },
   { label: "Donate", href: "/donate" },
-  { label: "Manage Donation", href: "/manage-donation" },
+  { label: "Manage your giving", href: "/manage-donation" },
 ];
 
 const legalLinks = [
@@ -24,7 +24,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div className="lg:col-span-2">
             <Logo variant="light" />
-            <p className="mt-4 text-cream/70 text-sm leading-relaxed max-w-md">
+            <p className="mt-5 text-cream/80 text-base leading-relaxed max-w-md">
               <strong className="text-cream/90">Equip</strong> churches with practical resources for the AI age.{" "}
               <strong className="text-cream/90">Engage</strong> culture to shape technology development.{" "}
               <strong className="text-cream/90">Empower</strong> the next generation to lead with wisdom and faith.
@@ -33,11 +33,11 @@ export default function Footer() {
 
           <div>
             <h3 className="font-semibold text-cream mb-4 text-sm uppercase tracking-wide">Navigation</h3>
-            <nav className="flex flex-col gap-1">
+            <nav aria-label="Footer" className="flex flex-col items-start">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span 
-                    className="inline-flex items-center py-1.5 text-cream/70 hover:text-cream transition-colors text-sm"
+                    className="inline-flex items-center min-h-11 md:min-h-9 text-cream/80 hover:text-cream transition-colors text-sm"
                     data-testid={`footer-nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {link.label}
@@ -53,7 +53,7 @@ export default function Footer() {
               <h3 className="font-semibold text-cream mb-2 text-sm uppercase tracking-wide">Contact</h3>
               <a 
                 href="mailto:info@klaraproject.org" 
-                className="text-gold hover:text-gold-muted transition-colors text-sm inline-flex items-center gap-1 py-1"
+                className="text-gold hover:text-gold-muted transition-colors text-sm inline-flex items-center gap-2 min-h-11"
                 data-testid="link-contact-email"
               >
                 <Mail className="h-4 w-4" />
@@ -75,11 +75,11 @@ export default function Footer() {
               Klara Project, Inc. · 3300 Monroe Ave, Suite 323, Rochester, New York 14618
             </p>
           </div>
-          <nav className="flex gap-4">
+          <nav aria-label="Legal" className="flex gap-6">
             {legalLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 <span
-                  className="inline-flex items-center py-2 text-cream/70 hover:text-cream transition-colors text-sm"
+                  className="inline-flex items-center min-h-11 text-cream/80 hover:text-cream transition-colors text-sm"
                   data-testid={`footer-legal-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
                   {link.label}
