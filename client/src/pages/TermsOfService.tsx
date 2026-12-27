@@ -13,7 +13,7 @@ export default function TermsOfService() {
           <div className="max-w-3xl mx-auto px-6 md:px-10">
             <div className="prose prose-charcoal max-w-none">
               <p className="text-charcoal-muted text-sm mb-8">
-                Last updated: January 2025
+                Last updated: December 2026
               </p>
 
               <h2 className="font-serif text-2xl font-semibold text-charcoal mt-8 mb-4">
