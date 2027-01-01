@@ -109,11 +109,11 @@ Four themes of Scripture guide our work:
 
 ### First project: a student essay contest
 
-We will begin with an essay contest for college students. Each student will write an original essay of 800 to 1,000 words on how AI is affecting the church and Christian life. Students must use AI to develop the essay and must submit their complete AI conversations with it. They will also submit a two- to three-minute video presenting their main idea.
+We will begin with an essay contest for college students. Each student will write an original essay of 800 to 1,000 words on how AI is affecting the church and Christian life. Students must use AI to develop the essay and must submit their complete AI conversations with it. We also plan to ask for a two- to three-minute video presenting their main idea.
 
-Judges will score both the essay and the AI conversations. They will look at critical thinking, how well the student applies a biblical worldview, and how wisely the student used and questioned the AI. Prizes are $900 for first place, $600 for second, and $400 for third.
+Judges will score both the essay and the AI conversations. They will look at critical thinking, how well the student applies a biblical worldview, and how wisely the student used and questioned the AI. We plan to offer prizes of $900 for first place, $600 for second, and $400 for third. We will publish the winning essays on our website and, with the students' permission, feature the winners on social media.
 
-We plan to start at one Christian college in 2027, run the contest there for at least two semesters, and then expand to other Christian colleges.
+We hope to start at one Christian college in 2027, run the contest there for at least two semesters, and then expand to other Christian colleges. Some details may change as we work with our first partner college.
 
 We are starting here for two reasons. A contest is a project a small organization can do well. It also lets us hear from young Christians early, and their essays may inform the resources we make for churches.
 
@@ -179,7 +179,7 @@ We affirm the historic faith expressed in the Nicene Creed, and we welcome Chris
 We are starting small and will add programs as money and staff allow.
 
 - **Completed.** We incorporated, received 501(c)(3) tax-exempt status, launched our website and online giving, and started *Clarity*.
-- **First project.** We will open the student essay contest at one Christian college, award the prizes, and then expand to other colleges.
+- **First project.** We will open the student essay contest at one Christian college, award the prizes, publish the winning essays, and then expand to other colleges.
 - **Next.** We will test the video curriculum and conversation guides with pilot churches and then release them. We will hire an executive coordinator, build our advisory board, and award the first student grants as funding allows.
 - **Future.** We will form the coalition and expand our work with technology companies and policymakers.
 
@@ -239,7 +239,7 @@ Scripture quotations are from the English Standard Version unless marked NIV (Ne
 
 **Second edition, January 2027**
 
-- Named the student essay contest as our first project, limited it to college students, and added the format and prizes. The first edition included high school students and promised publication for winners.
+- Named the student essay contest as our first project, limited it to college students, and added the planned format and prizes. The first edition also included high school students.
 - Moved the coalition, Christians for Responsible AI and Robotics, to future work. The first edition described it as already operating.
 - Updated the evidence on AI use, jobs, companion chatbots, home robots, and Generation Z, and added references.
 - Corrected the World Economic Forum projection. The first edition attributed 92 million lost jobs to AI alone and did not give the number of jobs created.
