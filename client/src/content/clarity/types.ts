@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 export interface ClaritySection {
   heading: string;
-  // A tip is set apart from the news stories. Its label reads before the heading.
-  tipLabel?: string;
+  // A tip is set apart from the news stories.
+  tip?: boolean;
   body: ReactNode;
 }
 

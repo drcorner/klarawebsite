@@ -71,8 +71,8 @@ const issue: ClarityIssue = {
       ),
     },
     {
-      tipLabel: "Clarity Tip for January",
-      heading: "Tell ChatGPT about your faith",
+      tip: true,
+      heading: "Clarity Tip for January: Tell ChatGPT about your faith",
       body: (
         <>
           <p>

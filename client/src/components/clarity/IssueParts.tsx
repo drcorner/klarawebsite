@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 // A link that leaves the site. Used for sources and help pages inside an issue.
 export function Out({ href, children }: { href: string; children: ReactNode }) {
@@ -14,7 +15,7 @@ export function Out({ href, children }: { href: string; children: ReactNode }) {
 // Klara's short comment on a story.
 export function KlarasTake({ children }: { children: ReactNode }) {
   return (
-    <aside className="my-6 border-l-[3px] border-gold pl-5 text-charcoal">
+    <aside className="my-6 rounded-lg bg-cream-dark px-5 py-4 text-charcoal">
       <p className="!mb-0">
         <strong className="font-semibold">Klara's take:</strong> {children}
       </p>
@@ -42,20 +43,13 @@ export function CopyBlock({ text }: { text: string }) {
   }
 
   return (
-    <div className="my-6 rounded-xl border border-charcoal/10 bg-card">
-      <blockquote className="px-5 pt-5 font-serif text-[1.0625rem] leading-relaxed text-charcoal">
-        {text}
-      </blockquote>
-      <div className="flex justify-end px-3 pb-3 pt-2">
-        <button
-          type="button"
-          onClick={copy}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-medium text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {copied ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}
-          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-        </button>
-      </div>
+    <div className="my-6 rounded-lg border border-border bg-card p-5">
+      <blockquote className="text-pretty text-charcoal">{text}</blockquote>
+      <Button type="button" variant="outline" size="sm" onClick={copy}
+        className="mt-4 min-h-11 border-primary/40 text-primary">
+        {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      </Button>
     </div>
   );
 }

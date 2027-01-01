@@ -49,7 +49,7 @@ export default function Header() {
                 key={item.href}
                 asChild
                 variant="ghost"
-                className={`rounded-full ${
+                className={`rounded-full px-3 xl:px-4 ${
                   inSection(item.href) ? "bg-primary text-cream" : ""
                 }`}
               >
@@ -62,12 +62,12 @@ export default function Header() {
                 </Link>
               </Button>
             ))}
-            <Button asChild variant="ghost" className="rounded-full font-normal text-charcoal-muted">
+            <Button asChild variant="ghost" className="rounded-full px-3 xl:px-4 font-normal text-charcoal-muted">
               <Link href="/manage-donation" data-testid="nav-manage-giving">
                 Manage your giving
               </Link>
             </Button>
-            <Button asChild className="ml-3 rounded-full px-6 font-semibold text-cream">
+            <Button asChild className="ml-2 xl:ml-3 rounded-full px-5 xl:px-6 font-semibold text-cream">
               <Link href="/donate" data-testid="nav-donate">
                 Donate
               </Link>

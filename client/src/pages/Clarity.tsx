@@ -2,14 +2,10 @@ import { Link } from "wouter";
 import { ArrowRight, Check } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import ClaritySubscribeForm from "@/components/clarity/ClaritySubscribeForm";
 import { usePageTitle } from "@/hooks/use-page-title";
-import {
-  formatIssueDate,
-  issues,
-  latestIssue,
-  sectionTitle,
-} from "@/content/clarity";
+import { formatIssueDate, issues, latestIssue } from "@/content/clarity";
 
 const SIGNUP_ID = "clarity-signup";
 
@@ -31,31 +27,25 @@ function goToSignup() {
 
 export default function Clarity() {
   usePageTitle("Clarity | AI news for concerned Christians | Klara Project");
+  const issue = latestIssue;
   const earlier = issues.slice(1);
 
   return (
     <div className="min-h-screen bg-cream">
       <Header />
       <main id="main-content">
-        <section className="relative overflow-hidden border-b border-border bg-cream-dark">
-          <span aria-hidden
-            className="pointer-events-none absolute -bottom-[0.26em] right-[3%] hidden select-none font-serif text-[44rem] font-semibold leading-none text-charcoal/[0.07] xl:block">
-            C
-          </span>
-          <div className="relative mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <section className="border-b border-border bg-cream-dark py-16 md:py-20">
+          <div className="mx-auto max-w-7xl px-6 md:px-10">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium uppercase tracking-[0.15em] text-primary">
-                A monthly letter from the Klara Project
-              </p>
-              <h1 className="mt-4 font-serif text-7xl font-semibold tracking-tight text-charcoal md:text-8xl">
+              <h1 className="font-serif text-4xl font-bold tracking-tight text-charcoal md:text-5xl">
                 Clarity
               </h1>
-              <p className="mt-4 font-serif text-2xl text-charcoal md:text-3xl">
+              <p className="mt-4 text-xl text-charcoal md:text-2xl">
                 AI news for concerned Christians
               </p>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-charcoal-muted">
-                Once a month, we send a short letter with the month's AI news for churches, a
-                link to every source and one tip you can use.
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-charcoal-muted">
+                A monthly letter from the Klara Project. Each issue has the month's AI news
+                for churches, a link to every source and one tip you can use.
               </p>
               <div className="mt-8 max-w-lg">
                 <ClaritySubscribeForm id={SIGNUP_ID} />
@@ -79,7 +69,32 @@ export default function Clarity() {
 
             <div className="mt-8 grid gap-12 lg:grid-cols-2 lg:gap-20">
               <div>
-                <IssueCard />
+                <article className="rounded-xl border border-border bg-card p-6 shadow-sm md:p-8">
+                  <p className="text-sm text-charcoal-muted">
+                    <time dateTime={issue.date}>{formatIssueDate(issue.date)}</time>
+                  </p>
+                  <h3 className="mt-2 text-balance font-serif text-2xl font-semibold leading-tight text-charcoal md:text-3xl">
+                    {issue.subject}
+                  </h3>
+                  <p className="mt-3 text-lg text-charcoal-muted">{issue.preview}</p>
+
+                  <h4 className="mt-7 text-sm font-semibold text-charcoal">In this issue</h4>
+                  <ul className="mt-3 divide-y divide-charcoal/10 border-y border-charcoal/10">
+                    {issue.sections.map((section) => (
+                      <li key={section.heading} className="py-3 text-charcoal">
+                        {section.heading}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Button asChild variant="outline"
+                    className="group mt-6 min-h-11 rounded-full border-primary px-6 font-semibold text-primary">
+                    <Link href={`/clarity/${issue.slug}`} data-testid="link-clarity-latest-issue">
+                      Read the full issue
+                      <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </Button>
+                </article>
                 <p className="mt-5 text-charcoal-muted" data-testid="text-clarity-support">
                   Clarity is free. If you'd like to help us keep it that way,{" "}
                   <Link href="/donate" className="font-medium text-primary underline underline-offset-2 hover:text-primary/80">
@@ -101,37 +116,40 @@ export default function Clarity() {
                     </li>
                   ))}
                 </ul>
-                <button type="button" onClick={goToSignup}
-                  className="group mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-base font-semibold text-cream transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                <Button type="button" size="lg" onClick={goToSignup}
+                  className="group mt-8 rounded-full font-semibold text-cream"
                   data-testid="button-clarity-subscribe-free">
                   Subscribe free
-                  <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </button>
+                  <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />
+                </Button>
               </div>
             </div>
           </div>
         </section>
 
         {earlier.length > 0 && (
-          <section aria-labelledby="all-issues" className="border-t border-border bg-cream-dark py-14 md:py-20">
+          <section aria-labelledby="earlier-issues" className="border-t border-border bg-cream-dark py-14 md:py-20">
             <div className="mx-auto max-w-7xl px-6 md:px-10">
-              <h2 id="all-issues" className="font-serif text-3xl font-semibold text-charcoal">
+              <h2 id="earlier-issues" className="font-serif text-3xl font-semibold text-charcoal">
                 Earlier issues
               </h2>
-              <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {earlier.map((issue) => (
-                  <li key={issue.slug}>
-                    <Link href={`/clarity/${issue.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-charcoal/10 bg-card p-6 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                      data-testid={`link-clarity-issue-${issue.slug}`}>
-                      <span className="text-xs font-medium uppercase tracking-[0.12em] text-charcoal-muted">
-                        {formatIssueDate(issue.date)}
-                      </span>
-                      <span className="mt-3 font-serif text-xl font-semibold leading-snug text-charcoal group-hover:text-primary">
-                        {issue.subject}
-                      </span>
-                      <span className="mt-2 text-charcoal-muted">{issue.preview}</span>
-                    </Link>
+              <ul className="mt-8 border-t border-charcoal/20">
+                {earlier.map((past) => (
+                  <li key={past.slug}
+                    className="grid gap-2 border-b border-charcoal/20 py-6 md:grid-cols-[12rem_1fr] md:gap-8">
+                    <p className="text-charcoal-muted md:pt-1">
+                      <time dateTime={past.date}>{formatIssueDate(past.date)}</time>
+                    </p>
+                    <div>
+                      <h3 className="font-serif text-2xl font-semibold leading-snug">
+                        <Link href={`/clarity/${past.slug}`}
+                          className="rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cream-dark"
+                          data-testid={`link-clarity-issue-${past.slug}`}>
+                          {past.subject}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-lg text-charcoal-muted">{past.preview}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -141,38 +159,5 @@ export default function Clarity() {
       </main>
       <Footer />
     </div>
-  );
-}
-
-function IssueCard() {
-  const issue = latestIssue;
-  return (
-    <Link href={`/clarity/${issue.slug}`}
-      className="group block rounded-2xl border border-primary/20 bg-card p-6 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:p-8"
-      data-testid="link-clarity-latest-issue">
-      <p className="text-xs font-medium uppercase tracking-[0.12em] text-charcoal-muted">
-        Clarity <span aria-hidden>·</span> {formatIssueDate(issue.date)}
-      </p>
-      <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight text-balance text-charcoal group-hover:text-primary">
-        {issue.subject}
-      </h3>
-      <p className="mt-3 text-lg text-charcoal-muted">{issue.preview}</p>
-
-      <p className="mt-7 text-xs font-medium uppercase tracking-[0.12em] text-charcoal-muted">
-        In this issue
-      </p>
-      <ul className="mt-2 divide-y divide-charcoal/10 border-y border-charcoal/10">
-        {issue.sections.map((section) => (
-          <li key={section.heading} className="py-3 text-charcoal">
-            {sectionTitle(section)}
-          </li>
-        ))}
-      </ul>
-
-      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
-        Read the full issue
-        <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-      </span>
-    </Link>
   );
 }

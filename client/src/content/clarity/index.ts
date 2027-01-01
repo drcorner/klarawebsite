@@ -23,8 +23,4 @@ export function formatIssueDate(date: string) {
   });
 }
 
-export function sectionTitle(section: ClaritySection) {
-  return section.tipLabel ? `${section.tipLabel}: ${section.heading}` : section.heading;
-}
-
 export type { ClarityIssue, ClaritySection };
