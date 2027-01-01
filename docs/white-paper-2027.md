@@ -28,7 +28,7 @@ Our first project is a student essay contest. We will ask college students to wr
 
 ### Growth and forecasts
 
-OpenAI, the company that makes ChatGPT, reported more than one billion active users in July 2026 [3]. People use AI to write, study, plan, program, and ask for advice.
+More than one billion people use ChatGPT each week, according to OpenAI, the company that makes it [3]. People use AI to write, study, plan, program, and ask for advice.
 
 Leaders of the largest AI companies expect it to match human abilities soon. In February 2025, Dario Amodei of Anthropic wrote that by 2026 or 2027, and almost certainly by 2030, AI could be compared to a new country full of highly intelligent people [4]. In October 2026, a magazine profile of Demis Hassabis of Google DeepMind put his estimate for human-level AI at two to three years [5]. These leaders know their systems well. They also have a financial interest in the forecasts, and no one knows whether they are right. Churches can prepare without settling the question, because tools already in use raise most of the concerns in this paper.
 
@@ -212,7 +212,7 @@ Scripture quotations are from the English Standard Version unless marked NIV (Ne
 
 1. Barna Group and Gloo. AI is becoming a spiritual authority, even among practicing Christians. 2026. Survey of 1,514 U.S. adults, November 2025. <https://www.barna.com/research/christians-trust-ai-flourishing-spiritual-authority/>
 2. Barna Group. Insights on tech, media and faith in 2026. State of the Church 2026. <https://www.barna.com/research/state-of-the-church-2026-trends/>
-3. OpenAI says has more than 1 billion active users. BNN Bloomberg. July 31, 2026. The figure covers all of OpenAI's products, mainly ChatGPT. <https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/07/31/openai-says-has-more-than-1-billion-active-users/>
+3. OpenAI. A milestone in expanding access to AI. August 2026. <https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/>
 4. Amodei D. Statement on the Paris AI Action Summit. Anthropic. February 2025. <https://www.anthropic.com/news/paris-ai-summit>
 5. Hassabis cuts AGI window to two to three years while safety isn't ready. Tech Times. October 22, 2026. Reports on a WSJ Magazine profile. <https://www.techtimes.com/articles/329362/20261022/hassabis-cuts-agi-window-two-three-years-while-safety-isnt-ready.htm>
 6. 1X. 1X delivery update. December 29, 2026. <https://www.1x.tech/discover/1x-delivery-update>
