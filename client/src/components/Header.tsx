@@ -4,10 +4,10 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from "./Logo";
 
-const navItems = [
-  { label: "About", href: "/about" },
-  { label: "Next Generation", href: "/next-generation" },
-  { label: "Clarity", href: "/clarity" },
+const navItems: { label: string; href: string; also?: string }[] = [
+  // Next Generation is reached from About, so About stays marked there.
+  { label: "About", href: "/about", also: "/next-generation" },
+  { label: "Newsletter", href: "/clarity" },
   { label: "Get Involved", href: "/get-involved" },
 ];
 
@@ -15,7 +15,8 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
   // A section stays marked while the reader is on one of its sub-pages.
-  const inSection = (href: string) => location === href || location.startsWith(`${href}/`);
+  const inSection = ({ href, also }: { href: string; also?: string }) =>
+    location === href || location.startsWith(`${href}/`) || location === also;
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -50,7 +51,7 @@ export default function Header() {
                 asChild
                 variant="ghost"
                 className={`rounded-full px-3 xl:px-4 ${
-                  inSection(item.href) ? "bg-primary text-cream" : ""
+                  inSection(item) ? "bg-primary text-cream" : ""
                 }`}
               >
                 <Link
@@ -112,7 +113,7 @@ export default function Header() {
                   onClick={closeMenu}
                   aria-current={location === item.href ? "page" : undefined}
                   className={`flex items-center min-h-14 border-b border-charcoal/10 font-serif text-xl ${
-                    inSection(item.href) ? "font-semibold text-primary" : "text-charcoal"
+                    inSection(item) ? "font-semibold text-primary" : "text-charcoal"
                   }`}
                   data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
