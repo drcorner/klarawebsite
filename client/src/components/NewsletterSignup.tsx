@@ -1,41 +1,17 @@
-import { useState } from "react";
 import { ArrowRight, Check, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useRecaptchaToken } from "@/hooks/use-recaptcha-token";
+import {
+  CLARITY_ERROR_MESSAGE,
+  CLARITY_SAVED_MESSAGE,
+  useClaritySignup,
+} from "@/hooks/use-clarity-signup";
 
 export default function NewsletterSignup({ variant = "inline" }: {
   variant?: "inline" | "footer";
 }) {
   const footer = variant === "footer";
-  const getRecaptchaToken = useRecaptchaToken();
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  // Hidden from people; the server refuses any signup that fills it in.
-  const [trap, setTrap] = useState("");
-  const saving = state === "saving";
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (saving || !email.trim()) return;
-    setState("saving");
-    try {
-      const recaptchaToken = await getRecaptchaToken("newsletter");
-      const response = await fetch("/api/newsletter/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), contact_ref: trap, recaptchaToken }),
-      });
-      if (!response.ok || (await response.json())?.success !== true) {
-        setState("error");
-        return;
-      }
-      setEmail("");
-      setState("saved");
-    } catch {
-      setState("error");
-    }
-  }
+  const { email, changeEmail, trap, setTrap, state, saving, handleSubmit } = useClaritySignup();
 
   return (
     <div id={footer ? "clarity-footer" : "clarity"} className="scroll-mt-28">
@@ -52,7 +28,7 @@ export default function NewsletterSignup({ variant = "inline" }: {
         <div role="status" className={footer ? "text-gold text-sm" : "text-primary"}
           data-testid={footer ? "text-footer-subscribed" : "text-newsletter-subscribed"}>
           <Check aria-hidden className="inline mr-2 h-4 w-4" />
-          Thanks! We received your request for Clarity.
+          {CLARITY_SAVED_MESSAGE}
         </div>
       ) : (
         <form aria-label="Subscribe to Clarity" onSubmit={handleSubmit}>
@@ -64,10 +40,7 @@ export default function NewsletterSignup({ variant = "inline" }: {
               type="email" name="email" autoComplete="email" required
               aria-label="Email address for Clarity"
               placeholder="Your email" value={email} disabled={saving}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                if (state === "error") setState("idle");
-              }}
+              onChange={(event) => changeEmail(event.target.value)}
               className={footer
                 ? "min-w-0 h-11 bg-cream/10 border-cream/30 text-cream placeholder:text-cream/70 rounded-full"
                 : "min-w-0 h-11 flex-1"}
@@ -86,7 +59,7 @@ export default function NewsletterSignup({ variant = "inline" }: {
           {state === "error" && (
             <p role="alert" className={footer ? "mt-2 text-gold text-sm" : "mt-2 text-red-700 text-sm"}
               data-testid={footer ? "text-footer-subscribe-error" : "text-newsletter-error"}>
-              We couldn't confirm your signup. Please try again in a moment.
+              {CLARITY_ERROR_MESSAGE}
             </p>
           )}
         </form>

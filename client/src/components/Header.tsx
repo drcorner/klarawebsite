@@ -7,12 +7,15 @@ import Logo from "./Logo";
 const navItems = [
   { label: "About", href: "/about" },
   { label: "Next Generation", href: "/next-generation" },
+  { label: "Clarity", href: "/clarity" },
   { label: "Get Involved", href: "/get-involved" },
 ];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [location] = useLocation();
+  // A section stays marked while the reader is on one of its sub-pages.
+  const inSection = (href: string) => location === href || location.startsWith(`${href}/`);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -46,8 +49,8 @@ export default function Header() {
                 key={item.href}
                 asChild
                 variant="ghost"
-                className={`rounded-full ${
-                  location === item.href ? "bg-primary text-cream" : ""
+                className={`rounded-full px-3 xl:px-4 ${
+                  inSection(item.href) ? "bg-primary text-cream" : ""
                 }`}
               >
                 <Link
@@ -59,12 +62,12 @@ export default function Header() {
                 </Link>
               </Button>
             ))}
-            <Button asChild variant="ghost" className="rounded-full font-normal text-charcoal-muted">
+            <Button asChild variant="ghost" className="rounded-full px-3 xl:px-4 font-normal text-charcoal-muted">
               <Link href="/manage-donation" data-testid="nav-manage-giving">
                 Manage your giving
               </Link>
             </Button>
-            <Button asChild className="ml-3 rounded-full px-6 font-semibold text-cream">
+            <Button asChild className="ml-2 xl:ml-3 rounded-full px-5 xl:px-6 font-semibold text-cream">
               <Link href="/donate" data-testid="nav-donate">
                 Donate
               </Link>
@@ -109,7 +112,7 @@ export default function Header() {
                   onClick={closeMenu}
                   aria-current={location === item.href ? "page" : undefined}
                   className={`flex items-center min-h-14 border-b border-charcoal/10 font-serif text-xl ${
-                    location === item.href ? "font-semibold text-primary" : "text-charcoal"
+                    inSection(item.href) ? "font-semibold text-primary" : "text-charcoal"
                   }`}
                   data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
