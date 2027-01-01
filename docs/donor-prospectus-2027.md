@@ -26,7 +26,7 @@ Early gifts will help pay for the essay contest and the first church resources.
 
 | Level | Gift | Recognition and involvement |
 | :--- | :--- | :--- |
-| Founding Partner | $25,000 or more | Named recognition, advisory input, and direct access to leadership |
+| Principal Partner | $25,000 or more | Named recognition, advisory input, and direct access to leadership |
 | Leadership Circle | $5,000 to $24,999 | Quarterly briefings, early access, and recognition in the annual report |
 | Cornerstone | $1,000 to $4,999 | Insider updates, event invitations, and recognition on our website |
 | Monthly Partner | $10 or more a month | Newsletter and community membership |

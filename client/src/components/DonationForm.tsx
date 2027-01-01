@@ -15,7 +15,7 @@ const foundingAmounts = [1000, 2500, 5000, 10000, 25000];
 const impactStatements: Record<number, string> = {
   25: "Supports curriculum development for one small group module",
   50: "Funds one student research grant application review",
-  100: "Enables one pastor conversation guide to reach 10 churches",
+  100: "Funds research for one issue of the Clarity newsletter",
   250: "Helps fund prizes for the student essay contest",
 };
 
