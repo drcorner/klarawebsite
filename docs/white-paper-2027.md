@@ -22,7 +22,7 @@ The Klara Project is a Christian nonprofit that helps churches respond. Our miss
 - **Engage** culture so that Christian perspectives help shape technology.
 - **Empower** the next generation to lead with wisdom and faith.
 
-Our first project is a student essay contest. We will ask high school and college students to write about what the church needs in the age of AI. Small-group curriculum and resources for pastors will follow. In the future, after we have served churches well, we hope to form a coalition of Christians to speak with technology companies and policymakers.
+Our first project is a student essay contest. We will ask college students to write about how AI is affecting the church and Christian life. Small-group curriculum and resources for pastors will follow. In the future, after we have served churches well, we hope to form a coalition of Christians to speak with technology companies and policymakers.
 
 ## AI in daily life and work
 
@@ -109,11 +109,13 @@ Four themes of Scripture guide our work:
 
 ### First project: a student essay contest
 
-We will begin with an essay contest for high school and college students. Students will write original essays on what the church needs in the age of AI. They must use AI as they write, and they must submit their complete AI conversations with their essays. Judges will read both. They will consider the finished essay and the discernment the student showed in working with AI. Winners will receive cash prizes and publication. We plan to hold the contest every year.
+We will begin with an essay contest for college students. Each student will write an original essay of 800 to 1,000 words on how AI is affecting the church and Christian life. Students must use AI to develop the essay and must submit their complete AI conversations with it. They will also submit a two- to three-minute video presenting their main idea.
 
-[Add when decided: opening date, deadline, prize amounts, and eligibility.]
+Judges will score both the essay and the AI conversations. They will look at critical thinking, how well the student applies a biblical worldview, and how wisely the student used and questioned the AI. Prizes are $900 for first place, $600 for second, and $400 for third.
 
-We are starting here for two reasons. A contest is a project a small organization can do well. It also lets us hear from young Christians early, so their essays can inform the resources we make for churches.
+We plan to start at one Christian college in 2027, run the contest there for at least two semesters, and then expand to other Christian colleges.
+
+We are starting here for two reasons. A contest is a project a small organization can do well. It also lets us hear from young Christians early, and their essays may inform the resources we make for churches.
 
 ### Resources for churches
 
@@ -172,12 +174,12 @@ We affirm the historic faith expressed in the Nicene Creed, and we welcome Chris
 
 ## Roadmap
 
-*"Commit to the Lord whatever you do, and he will establish your plans." (Proverbs 16:3)*
+*"Commit to the Lord whatever you do, and he will establish your plans." (Proverbs 16:3, NIV)*
 
 We are starting small and will add programs as money and staff allow.
 
 - **Completed.** We incorporated, received 501(c)(3) tax-exempt status, launched our website and online giving, and started *Clarity*.
-- **First project.** We will open the student essay contest, choose the winners, and publish their essays.
+- **First project.** We will open the student essay contest at one Christian college, award the prizes, and then expand to other colleges.
 - **Next.** We will test the video curriculum and conversation guides with pilot churches and then release them. We will hire an executive coordinator, build our advisory board, and award the first student grants as funding allows.
 - **Future.** We will form the coalition and expand our work with technology companies and policymakers.
 
@@ -185,7 +187,7 @@ We are starting small and will add programs as money and staff allow.
 
 The idea for The Klara Project came from a Sunday school class on faith and AI that Anthony R. Pisani, Ph.D., taught at his church. He watched people young and old leave encouraged. They had been reminded that our humanity rests on our relationship with God, whatever our reason or abilities. He saw that Christians wanted help thinking clearly about these technologies.
 
-Dr. Pisani is a clinical psychologist and family therapist. He is a professor at the University of Rochester, where he founded the Personal AI and Robotics in Mental Health Laboratory. The laboratory studies how relationships between people and AI affect mental health and suicide risk. He also founded SafeSide Prevention, a company that provides suicide prevention training to health systems, government agencies, and military organizations in the United States, Australia, New Zealand, and the United Kingdom.
+Dr. Pisani is a clinical psychologist and family therapist. He is Professor of Psychiatry and Pediatrics at the University of Rochester, where he founded the Personal AI and Robotics in Mental Health Laboratory. The laboratory studies how relationships between people and AI affect mental health and suicide risk. He also founded SafeSide Prevention, a company that provides suicide prevention training to health systems, government agencies, and military organizations in the United States, Australia, New Zealand, and the United Kingdom.
 
 Dr. Pisani came to faith as an adult in graduate school, after reading the book of Romans and hearing a particle physicist lecture on why scientists should pray. He has been married for more than 25 years and is the father of three. He is an active member of Cornerstone Presbyterian Church in Rochester, New York.
 
@@ -200,11 +202,13 @@ Individual donors are the base of our funding. We welcome gifts of any size, fro
 - **Pray.** Pray for wisdom for our leaders, discernment for the church, and Christians who work in technology.
 - **Give.** Become a founding donor. Early gifts will help pay for the essay contest and the first church resources.
 - **Partner.** Pastors can join our pilot network and test early resources. Technologists and scholars can advise us. Foundation leaders can contact us about grants.
-- **Take part.** Encourage a student to enter the essay contest. Nominate a young leader to advise us. Tell us how AI is affecting your family, church, or work. Subscribe to *Clarity*.
+- **Take part.** Encourage a college student to enter the essay contest as it expands. Nominate a young leader to advise us. Tell us how AI is affecting your family, church, or work. Subscribe to *Clarity*.
 
 klaraproject.org
 
 ## References
+
+Scripture quotations are from the English Standard Version unless marked NIV (New International Version).
 
 1. Barna Group and Gloo. AI is becoming a spiritual authority, even among practicing Christians. 2026. Survey of 1,514 U.S. adults, November 2025. <https://www.barna.com/research/christians-trust-ai-flourishing-spiritual-authority/>
 2. Barna Group. Insights on tech, media and faith in 2026. State of the Church 2026. <https://www.barna.com/research/state-of-the-church-2026-trends/>
@@ -235,7 +239,7 @@ klaraproject.org
 
 **Second edition, January 2027**
 
-- Named the student essay contest as our first project.
+- Named the student essay contest as our first project, limited it to college students, and added the format and prizes. The first edition included high school students and promised publication for winners.
 - Moved the coalition, Christians for Responsible AI and Robotics, to future work. The first edition described it as already operating.
 - Updated the evidence on AI use, jobs, companion chatbots, home robots, and Generation Z, and added references.
 - Corrected the World Economic Forum projection. The first edition attributed 92 million lost jobs to AI alone and did not give the number of jobs created.
