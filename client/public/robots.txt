@@ -1,0 +1,6 @@
+# Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://klaraproject.org/sitemap.xml

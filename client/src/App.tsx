@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Switch, Route, useLocation } from "wouter";
+import { Router as LocationProvider, Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
@@ -21,6 +21,7 @@ import CookieConsent, {
   trackPageVisit,
   hasConsent,
 } from "@/components/CookieConsent";
+import { useSeo } from "@/hooks/use-seo";
 
 function useScrollToTop() {
   const [location] = useLocation();
@@ -68,6 +69,7 @@ function Router() {
 function AppContent() {
   useScrollToTop();
   usePageTracking();
+  useSeo();
 
   return (
     <>
@@ -77,7 +79,8 @@ function AppContent() {
   );
 }
 
-function App() {
+// ssrPath names the page to draw when the build renders it outside a browser.
+function App({ ssrPath }: { ssrPath?: string }) {
   const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 
   return (
@@ -85,7 +88,9 @@ function App() {
       <GoogleReCaptchaProvider reCaptchaKey={recaptchaSiteKey || ""}>
         <TooltipProvider>
           <Toaster />
-          <AppContent />
+          <LocationProvider ssrPath={ssrPath}>
+            <AppContent />
+          </LocationProvider>
         </TooltipProvider>
       </GoogleReCaptchaProvider>
     </QueryClientProvider>

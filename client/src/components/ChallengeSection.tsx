@@ -43,7 +43,6 @@ const challenges: { category: string; story: string; showSupport?: boolean }[] =
 export default function ChallengeSection() {
   const [showAll, setShowAll] = useState(false);
   const firstExtraStory = useRef<HTMLLIElement>(null);
-  const visibleChallenges = showAll ? challenges : challenges.slice(0, FEATURED);
 
   // Keyboard and screen reader users continue from the first story just revealed.
   useEffect(() => {
@@ -70,12 +69,15 @@ export default function ChallengeSection() {
 
           <div className="mt-12 lg:mt-0 lg:col-span-7">
             <ul id="challenge-stories" className="border-t border-charcoal/20">
-              {visibleChallenges.map((item, index) => (
+              {/* Hidden stories stay in the page so search engines and AI assistants can read them. */}
+              {challenges.map((item, index) => (
                 <li
                   key={item.category}
                   ref={index === FEATURED ? firstExtraStory : undefined}
                   tabIndex={index === FEATURED ? -1 : undefined}
-                  className="py-7 md:py-8 border-b border-charcoal/20 md:grid md:grid-cols-[10rem_1fr] md:gap-x-8 focus:outline-none"
+                  className={`py-7 md:py-8 border-b border-charcoal/20 md:grid-cols-[10rem_1fr] md:gap-x-8 focus:outline-none ${
+                    index >= FEATURED && !showAll ? "hidden" : "md:grid"
+                  }`}
                 >
                   <h3 className="font-serif text-xl font-semibold text-primary mb-2 md:mb-0">
                     {item.category}

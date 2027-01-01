@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import NewsletterSignup from "./NewsletterSignup";
 import { Link } from "wouter";
 import { Mail } from "lucide-react";
@@ -13,12 +14,18 @@ const navLinks = [
   { label: "Manage your giving", href: "/manage-donation" },
 ];
 
+const BUILD_YEAR = import.meta.env.VITE_BUILD_YEAR;
+
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },
 ];
 
 export default function Footer() {
+  // Pages are built ahead of time, so the browser corrects the year after New Year.
+  const [year, setYear] = useState(BUILD_YEAR);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
     <footer className="bg-charcoal text-cream">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
@@ -67,7 +74,7 @@ export default function Footer() {
         <div className="border-t border-cream/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-center md:text-left">
             <p className="text-cream/70 text-sm">
-              © {new Date().getFullYear()} Klara Project, Inc. All rights reserved.
+              © {year} Klara Project, Inc. All rights reserved.
             </p>
             <p className="text-cream/70 text-sm mt-1">
               Klara Project, Inc. · 3300 Monroe Ave, Suite 323, Rochester, New York 14618

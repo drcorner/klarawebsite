@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/not-found";
 import ClaritySubscribeForm from "@/components/clarity/ClaritySubscribeForm";
-import { usePageTitle } from "@/hooks/use-page-title";
 import { findIssue, formatIssueDate, issues } from "@/content/clarity";
 import type { ClarityIssue as Issue } from "@/content/clarity";
 
@@ -22,7 +21,6 @@ export default function ClarityIssue() {
 }
 
 function IssuePage({ issue }: { issue: Issue }) {
-  usePageTitle(`${issue.subject} | Clarity | Klara Project`);
   const position = issues.indexOf(issue);
   const newer = issues[position - 1];
   const older = issues[position + 1];

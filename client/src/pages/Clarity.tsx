@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import ClaritySubscribeForm from "@/components/clarity/ClaritySubscribeForm";
-import { usePageTitle } from "@/hooks/use-page-title";
 import { formatIssueDate, issues, latestIssue } from "@/content/clarity";
 
 const SIGNUP_ID = "clarity-signup";
@@ -26,7 +25,6 @@ function goToSignup() {
 }
 
 export default function Clarity() {
-  usePageTitle("Clarity | AI news for concerned Christians | Klara Project");
   const issue = latestIssue;
   const earlier = issues.slice(1);
 
