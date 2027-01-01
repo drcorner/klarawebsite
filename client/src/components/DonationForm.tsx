@@ -15,8 +15,8 @@ const foundingAmounts = [1000, 2500, 5000, 10000, 25000];
 const impactStatements: Record<number, string> = {
   25: "Supports curriculum development for one small group module",
   50: "Funds one student research grant application review",
-  100: "Enables one pastor conversation guide to reach 10 churches",
-  250: "Sponsors one student essay competition prize",
+  100: "Funds research for one issue of the Clarity newsletter",
+  250: "Helps fund prizes for the student essay contest",
 };
 
 interface DonationFormProps {
@@ -381,9 +381,8 @@ export default function DonationForm({
           </h3>
           <p className="text-charcoal-muted mb-6">
             Founding gifts of $1,000 or more provide the stable foundation this
-            mission requires. These contributions fund curriculum development,
-            educational grants, and the infrastructure that enables sustainable
-            growth.
+            mission requires. These contributions help pay for the student essay contest, the first
+            church resources, and the staff and systems behind them.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -413,18 +412,34 @@ export default function DonationForm({
             our plans and answer your questions.
           </p>
 
-          <Button
-            asChild
-            variant="outline"
-            className="border-primary text-primary rounded-full max-w-full whitespace-normal text-center"
-          >
-            <a
-              href="mailto:info@klaraproject.org?subject=Conversation%20with%20the%20founder"
-              data-testid="button-schedule-conversation"
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3">
+            <Button
+              asChild
+              variant="outline"
+              className="border-primary text-primary rounded-full max-w-full whitespace-normal text-center"
             >
-              Schedule a Conversation with Our Founder
-            </a>
-          </Button>
+              <a
+                href="/klara-project-donor-prospectus.pdf"
+                target="_blank"
+                rel="noopener"
+                data-testid="link-donor-prospectus"
+              >
+                Read the donor prospectus (PDF)
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="border-primary text-primary rounded-full max-w-full whitespace-normal text-center"
+            >
+              <a
+                href="mailto:info@klaraproject.org?subject=Conversation%20with%20the%20founder"
+                data-testid="button-schedule-conversation"
+              >
+                Schedule a conversation with our founder
+              </a>
+            </Button>
+          </div>
         </div>
       )}
     </div>

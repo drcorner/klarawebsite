@@ -143,7 +143,7 @@ function WhitePaperForm() {
           Get the white paper
         </DialogTitle>
         <DialogDescription className="text-base text-charcoal-muted">
-          Enter your email to download our founding white paper.
+          Enter your email to download our white paper, updated January 2027.
         </DialogDescription>
       </DialogHeader>
 

@@ -1,5 +1,9 @@
 const inDevelopment = [
   {
+    title: "Student essay contest",
+    description: "Our first project. College students will use AI to write about how it is affecting the church and Christian life, and judges will score both the essay and the AI conversations. We hope to start at one Christian college in 2027.",
+  },
+  {
     title: "Video-based curriculum",
     description: "A 13-week series for small groups and Sunday school. Each session introduces key concepts, then guides participants in applying biblical principles to AI challenges in their families and workplaces.",
   },
@@ -16,7 +20,7 @@ const comingSoon = [
   },
   {
     title: "Public engagement",
-    description: "Coalition building, media presence, and research that show Christians as constructive partners in AI development.",
+    description: "Research, talks, and media that show Christians as constructive partners in AI development. In the future, we hope to form a coalition to speak with technology companies and policymakers.",
   },
 ];
 
