@@ -127,11 +127,11 @@ export default function About() {
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <Card className="max-w-2xl mx-auto p-8 bg-primary/5 border-primary/20 text-center">
               <h3 className="font-serif text-2xl font-semibold text-charcoal mb-4">
-                Read the founding white paper
+                Read the white paper
               </h3>
               <p className="text-charcoal-muted mb-6">
-                Our founding white paper gives a fuller analysis of the challenges
-                Christians face in AI development and a detailed plan for engagement.
+                Our white paper, updated in January 2027, describes what churches face
+                as AI spreads and what we plan to do about it.
               </p>
               <Button
                 className="bg-primary text-cream font-semibold rounded-full h-auto max-w-full whitespace-normal"

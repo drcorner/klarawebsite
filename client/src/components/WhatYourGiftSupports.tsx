@@ -9,8 +9,8 @@ const items = [
   },
   {
     icon: GraduationCap,
-    title: "Educational grants",
-    description: "Funding for students exploring AI, faith, and ethics.",
+    title: "Student programs",
+    description: "An essay contest for college students first, then research grants as funding allows.",
   },
   {
     icon: Heart,

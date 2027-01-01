@@ -68,9 +68,6 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <p className="text-cream/70 text-sm">
               © {new Date().getFullYear()} Klara Project, Inc. All rights reserved.
-              <span className="hidden md:inline"> · </span>
-              <br className="md:hidden" />
-              Operating Christians for Responsible AI and Robotics.
             </p>
             <p className="text-cream/70 text-sm mt-1">
               Klara Project, Inc. · 3300 Monroe Ave, Suite 323, Rochester, New York 14618
