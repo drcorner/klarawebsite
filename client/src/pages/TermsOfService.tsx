@@ -13,7 +13,7 @@ export default function TermsOfService() {
           <div className="max-w-3xl mx-auto px-6 md:px-10">
             <div className="prose prose-charcoal max-w-none">
               <p className="text-charcoal-muted text-sm mb-8">
-                Last updated: January 2025
+                Last updated: December 2026
               </p>
 
               <h2 className="font-serif text-2xl font-semibold text-charcoal mt-8 mb-4">
@@ -64,8 +64,8 @@ export default function TermsOfService() {
                 , and we will work with you to address your situation.
               </p>
               <p className="text-charcoal leading-relaxed mb-6">
-                Klara Project has applied for 501(c)(3) tax-exempt status. Upon approval, 
-                donations will be tax-deductible retroactive to our date of incorporation.
+                Klara Project, Inc. is a 501(c)(3) tax-exempt organization (EIN: 41&#8209;2660092).
+                Donations are tax-deductible to the full extent allowed by law.
               </p>
 
               <h2 className="font-serif text-2xl font-semibold text-charcoal mt-8 mb-4">

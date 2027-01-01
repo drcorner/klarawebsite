@@ -173,7 +173,7 @@ export default function GetInvolved() {
 
         {/* Bring Us to Your Church - Prominent Section */}
 
-        <section className="bg-primary py-16 md:py-24">
+        <section id="church" className="bg-primary py-16 md:py-24 scroll-mt-[72px]">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <div className="max-w-3xl mx-auto text-center">
               <div className="w-20 h-20 rounded-full bg-cream/10 flex items-center justify-center mx-auto mb-8">
@@ -517,7 +517,7 @@ export default function GetInvolved() {
                   >
                     <Button
                       variant="outline"
-                      className="border-primary text-primary"
+                      className="border-primary text-primary rounded-full"
                       data-testid="button-share-facebook"
                     >
                       <Facebook className="w-4 h-4 mr-2" />
@@ -531,7 +531,7 @@ export default function GetInvolved() {
                   >
                     <Button
                       variant="outline"
-                      className="border-primary text-primary"
+                      className="border-primary text-primary rounded-full"
                       data-testid="button-share-twitter"
                     >
                       <Twitter className="w-4 h-4 mr-2" />
@@ -545,7 +545,7 @@ export default function GetInvolved() {
                   >
                     <Button
                       variant="outline"
-                      className="border-primary text-primary"
+                      className="border-primary text-primary rounded-full"
                       data-testid="button-share-linkedin"
                     >
                       <Linkedin className="w-4 h-4 mr-2" />
@@ -554,7 +554,7 @@ export default function GetInvolved() {
                   </a>
                   <Button
                     variant="outline"
-                    className="border-primary text-primary"
+                    className="border-primary text-primary rounded-full"
                     onClick={handleCopyLink}
                     data-testid="button-copy-link"
                   >
@@ -595,7 +595,7 @@ export default function GetInvolved() {
                 </p>
                 <Link href="/donate">
                   <Button
-                    className="bg-primary text-cream font-semibold"
+                    className="bg-primary text-cream font-semibold rounded-full px-8"
                     data-testid="button-donate"
                   >
                     Donate

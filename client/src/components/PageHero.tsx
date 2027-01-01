@@ -24,7 +24,7 @@ export default function PageHero({ title, subtitle, variant = "default", imageSr
           )}
         </div>
         {imageSrc && (
-          <p className="absolute bottom-2 right-4 text-cream/30 text-xs z-10">
+          <p className="absolute bottom-3 right-4 rounded-md bg-charcoal/80 px-2 py-1 text-cream text-xs z-10">
             Image generated with AI
           </p>
         )}

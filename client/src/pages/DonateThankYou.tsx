@@ -87,7 +87,7 @@ export default function DonateThankYou() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="border-primary text-primary"
+                  className="border-primary text-primary rounded-full"
                 >
                   <Facebook className="w-4 h-4" />
                 </Button>
@@ -100,7 +100,7 @@ export default function DonateThankYou() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="border-primary text-primary"
+                  className="border-primary text-primary rounded-full"
                 >
                   <Twitter className="w-4 h-4" />
                 </Button>
@@ -113,7 +113,7 @@ export default function DonateThankYou() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="border-primary text-primary"
+                  className="border-primary text-primary rounded-full"
                 >
                   <Linkedin className="w-4 h-4" />
                 </Button>
@@ -124,7 +124,7 @@ export default function DonateThankYou() {
           <Link href="/">
             <Button
               variant="outline"
-              className="border-primary text-primary"
+              className="border-primary text-primary rounded-full"
               data-testid="button-back-home"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />

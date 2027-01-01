@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
 import { Link } from "wouter";
 
 const COOKIE_CONSENT_KEY = "klara_cookie_consent";
@@ -73,15 +72,16 @@ export default function CookieConsent() {
 
   return (
     <div 
-      className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6"
+      role="region"
+      aria-label="Cookie choice"
+      className="fixed bottom-0 inset-x-0 z-40 bg-cream border-t border-charcoal/15 shadow-[0_-6px_24px_rgba(30,41,59,0.10)]"
       data-testid="cookie-consent-banner"
     >
-      <div className="relative max-w-4xl mx-auto bg-cream border border-charcoal/10 rounded-2xl shadow-lg p-4 md:p-6">
-        <div className="flex flex-col md:flex-row md:items-center gap-4">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-3 md:py-4">
+        <div className="flex flex-col md:flex-row md:items-center gap-x-8 gap-y-2">
           <div className="flex-1">
-            <p className="text-charcoal text-sm md:text-base leading-relaxed">
-              We use cookies to improve your experience and understand how our site is used. 
-              By continuing, you agree to our{" "}
+            <p className="text-charcoal text-sm md:text-base leading-normal">
+              We'd like to use cookies to see how our site is used. Read our{" "}
               <Link 
                 href="/privacy-policy" 
                 className="text-primary hover:text-primary/80 underline underline-offset-2"
@@ -96,7 +96,7 @@ export default function CookieConsent() {
               variant="outline"
               size="sm"
               onClick={handleDecline}
-              className="text-charcoal-muted border-charcoal/20 rounded-full"
+              className="min-h-11 text-charcoal border-charcoal/30 rounded-full"
               data-testid="button-decline-cookies"
             >
               Decline
@@ -104,20 +104,12 @@ export default function CookieConsent() {
             <Button
               size="sm"
               onClick={handleAccept}
-              className="bg-primary hover:bg-primary/90 text-cream rounded-full"
+              className="min-h-11 bg-primary text-cream rounded-full"
               data-testid="button-accept-cookies"
             >
               Accept
             </Button>
           </div>
-          <button
-            onClick={handleDecline}
-            className="absolute top-3 right-3 md:hidden p-1 text-charcoal-muted hover:text-charcoal"
-            aria-label="Close"
-            data-testid="button-close-cookie-banner"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
       </div>
     </div>
